@@ -1,5 +1,3 @@
-## <a name='ErrorHandling'></a>Error Handling
-
 Things can and will go wrong in programming. E.g. assume that you try to acquire three channels of  an FTM1 module which only provides two channels
 
 ```c++
