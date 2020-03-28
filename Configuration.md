@@ -1,4 +1,3 @@
-## <a name='Configuration'></a>Configuration
 TeensyTimerTool can be configured in the following two ways.
 
 **Change Settings Globally**
