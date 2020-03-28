@@ -1,10 +1,10 @@
 TeensyTimerTool can be configured in the following two ways.
 
-**Change Settings Globally**
+### Change Settings Globally
 
 To change settings for all sketches you can edit the file ./src/defautConfig.h in the library folder. Changing this file affects all sketches using TeensyTimerTool. Of course, updates of the library or reinstallation will overwrite the changes. So, if you want to go that route make sure to do a backup of the config file before updating.
 
-**Project Scope Settings**
+### Project Scope Settings
 
 Instead of changing global settings in defaultConfig.h you can also copy the file to your sketch folder and rename it to 'userConfig.h'. If TeensyTimerTool finds this file it will read it instead of the default config.
 
@@ -77,7 +77,7 @@ namespace TeensyTimerTool
 //#define ENABLE_ADVANCED_FEATURES
 }
 ```
-**TimerPool Settings**   \
+### TimerPool Settings
 The `TimerPool` settings define which timer modules should be available to the timer pool. If you look at the setting for T4.0 you see that the pool contains both GPTs, all 4 TMR modules and the TCK timer.
 For a T4.0 and the settings from above the following code
 ```c++
@@ -86,14 +86,14 @@ PeriodicTimer t1,t2,t3,t4;
 will generate timers using GPT1 (t1), GPT2 (t2), TMR1, ch1 (t3), TMR1, ch2 (t4).
 You can change this settings to fit your needs.
 
-**Pre-Scaling the TMR channels**   \
+### Pre-Scaling the TMR channels
 The TMR timers are clocked with 150MHz. Since these timers are only 16bit wide you'd get a maximum period of ```1/150MHz * 2^16 = 437µs```. For longer periods you can prescale the timer clock using the TMR_DEFAULT_PSC. Setting this to 0,1,2..7 leads to a pre-scale value of 1,2,4,...128 respectively. Using say 7 you'd get `128/150MHz = 0.853µs` per tick and a maximum period of `128/150MHz * 2^16 = 55.9ms`.
 
-**Pre-Scaling the TMR channels**   \
+### Pre-Scaling the FTM channels
 The FTM timers are clocked with F_BUS. Since these timers are only 16bit wide you'd get a maximum period of ```1/F_BUS * 2^16 = 1.36ms``` (assuming the standard F_BUS of 48MHz). For longer periods you can prescale the timer clock using the FTM_DEFAULT_PSC. Setting this to 0,1,2..7 leads to a pre-scale value of 1,2,4,...128 respectively. Using say 7 you'd get `128/150MHz = 0.853µs` per tick and a maximum period of `128/F_BUS * 2^16 = 174ms` (@F_BUS=48MHz). Setting this value to -1 uses an automatically calculated prescale value which generates about 1µs timer ticks.
 
-**Clock setting for the GPT and PIT timers**\
+### Clock setting for the GPT and PIT timers
 The USE_GPT_PID_150MHz setting determines if the GPT and PIT should use a 24MHz (default) or 150MHz clock. Please note that there is no possibility to change the clock for GPT or PIT individually. Changing this setting will also change the clock for the stock IntervalTimers.
 
-**Callback Type**\
+### Callback Type
 This setting allows for switching the standard std::function interface for callbacks to the traditional void (f*)() function pointer interface. In some cases the function pointer interfaces is more efficient than the std::function interface. But of course you will loose all the benefits described in the callback chapter above.
