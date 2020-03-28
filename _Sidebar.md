@@ -1,5 +1,5 @@
 [[Basic Usage]]   
-[[Supported Timers]]
-[[Callbacks]]
-[[Error Handling]]
+[[Supported Timers]]   
+[[Callbacks]]  
+[[Error Handling]]   
 [[Configuration]]
