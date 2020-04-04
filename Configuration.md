@@ -107,12 +107,14 @@ The USE_GPT_PID_150MHz setting determines if the GPT and PIT should use a 24MHz 
 ### TCK yield() settings
 To run the software timers the function `TeensyTimerTool::TCK_t::tick()` needs to be called as often as possible. Per default the TeensyTimerTool changes the stock yield() function to automatically do this for you. With the following settings you can select a different tick strategy. 
 
-- YIELD_OPTIMIZED This is the default setting. The library generates a yield function which only ticks the software timers.
+- YIELD_OPTIMIZED    
+This is the default setting. The library generates a `yield()` function which only ticks the software timers.
 
-- YIELD_STANDARD Choose this setting if you need the special functionality of the standard yield() function. The library generates a yield function which does exactly the same as the stock yield function (I.e., calling the SerialEvents and EventResponder handlers) and adds a call to the timer tick function at the end. Since the standard yield functionality generates significant overhead I recommend to use this setting only if you really use it. 
+- YIELD_STANDARD    
+Choose this setting if you need the special functionality of the standard `yield()` function. The library generates a yield function which does exactly the same as the stock yield function (i.e., calling the SerialEvents and EventResponder handlers) and adds a call to the timer tick function at the end. Since the standard yield functionality generates significant overhead I recommend to use this setting only if you really use it. 
 
-- YIELD_NONE
-Use this setting if you want to call `TeensyTimerTool::TCK_t::tick()` yourself. In this case TeensyTimerTool does not touch the setting at all. 
+- YIELD_NONE     
+Use this setting if you want to call `TeensyTimerTool::TCK_t::tick()` yourself. In this case TeensyTimerTool does not touch the stock `yield()` at all. 
 
 ## Callback Type
 This setting allows for switching the standard std::function interface for callbacks to the traditional void (f*)() function pointer interface. In some cases the function pointer interfaces is more efficient than the std::function interface. But of course you will loose all the benefits described in the callback chapter above.
