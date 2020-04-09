@@ -5,6 +5,7 @@ TeensyTimerTool is a library that provides a generic, easy to use interface to t
 - [[Supported Timers]]   
   - [[GPT General Purpose Timer (T4.X)|Supported-Timers#gpt---general-purpose-timer]]
   - [[TMR Quad timer modules (T4.X)|Supported-Timers#tmr-aka-quad-timer]]
+  - [[PIT Periodic Interval Timer (T4.X)|Supported-Timers#pit---periodic-timer]] 
   - [[FTM Flex Timer Modules (T3.X)|Supported-Timers#ftm---flex-timer-module]]
   - [[TCK Software Timers  (all)|Supported-Timers#tck---tick-timer]]
 - [[Callbacks]]  
