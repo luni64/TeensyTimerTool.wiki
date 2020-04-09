@@ -33,14 +33,15 @@ PeriodicTimer t3(TMR3); // first free channel of TMR3
 The PIT timer modules differ between the T3.x and the T4.x boards. 
 
 #### Teensy 4.x
-The processor of the T4.x boards has one PIT module with four 32bit channels. All four channels share the same interrupt. The PIT module is clocked with either 24MHz (default) or FBUS (usually 150MHz). You can configure the used clock as described in the [[configuration chapter|configuration#clock-setting-for-the-gpt-and-pit-timers]]. Usage:
+The processor of the T4.x boards has one PIT module with four 32bit channels. All four channels share the same interrupt. 
 
+Usage:
 ```c++
 PeriodicTimer t1(PIT), t2(PIT); // First and second channel of the PIT module
 OneShotTimer  t3(PIT);          // Third channel
 ...
 ```
-
+Note: The PIT module is clocked with either 24MHz (default) or FBUS (usually 150MHz). You can configure the used clock as described in the [[configuration chapter|configuration#clock-setting-for-the-gpt-and-pit-timers]]. 
 
 #### Teensy 3.x
 
