@@ -4,7 +4,7 @@ The following table shows available timers for the Teensy boards. Entries show m
 |---         | -                    | :-: | :-:  |:-:   |:-:   |:-:   |:-:   |
 |TMR1...TMR4 |QUAD Timer            |16bit| 4x4  |-     | -    | -    | -    |
 |GPT1...GPT2 |General Purpose Timer |32bit| 2x1  |  -   | -    | -    | -    |
-|PIT1...PITn |Periodic Timer        |32bit|(4x1) |(4x1) |(4x1) |(4x1) |(2x1) |
+|PIT1...PITn |Periodic Timer        |32bit| 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
 |FTM1...FTMn |Flex Timer            |16bit| -    |  20  |  20  | 12   |  -   |
 |TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
 
@@ -30,22 +30,45 @@ PeriodicTimer t3(TMR3); // first free channel of TMR3
 ```
 
 ### <a name='PIT-PeriodicTimer'></a>PIT - Periodic Timer
-Not yet implemented
+The PIT timer modules differ between the T3.x and the T4.x boards. 
+
+#### Teensy 4.x
+The processor of the T4.x boards has one PIT module with four 32bit channels. All four channels share the same interrupt. The PIT module is clocked with either 24MHz (default) or FBUS (usually 150MHz). You can configure the used clock as described in the [[configuration chapter|configuration#clock-setting-for-the-gpt-and-pit-timers]]. Usage:
+
+```c++
+PeriodicTimer t1(PIT), t2(PIT); // First and second channel of the PIT module
+OneShotTimer  t3(PIT);          // Third channel
+...
+```
+
+
+#### Teensy 3.x
+
+There are 4 dedicated PIT modules, each of them has one 32bit channel with its own interrupt and runs independently of the other channels. **The T3.x PITs are not yet implemented**. The stock IntervalTimer also uses the PIT modules and can be used instead. 
 
 ### <a name='FTM-FlexTimerModule'></a>FTM - Flex Timer Module
-The FTM modules are only available for the T3.x boards. They have a various number of 16bit timer channels (depending on processor type and FTM module).
+The FTM modules are only available for the T3.x boards. The number of modules availabel depends on the board type. Each module has a various number of 16bit timer channels.
+
+Usage:
+```c++
+PeriodicTimer t1(FTM0), t2(FTM0); // First and second channel of the FTM0 module
+OneShotTimer  t3(FTM1);           // First channel of the FTM1 module. 
+...
+```
+
 
 ### <a name='TCK-TickTimer'></a>TCK - Tick Timer
-The tick timer is a 32bit software timer. Instead of using one of the built in hardware timer modules it relies on calling a *tick* function as often as possible.  That function checks the cycle counter to determine if the callback function needs to be called.
-Calling the *tick* function is automatically handled by TeensyTimerTool in the ```yield()``` function (this will be optional later). Thus, you can use the tick timer in exactly the same way as the hardware timers.
+The tick timer is a 32bit software timer. Instead of using one of the built in hardware timer modules it relies on calling a `tick()` function as often as possible.  The `tick()` function checks the cycle counter to determine if the callback function needs to be called. In the default configuration, calling `tick()` is automatically handled by TeensyTimerTool in the `yield()` function. Thus, you can use the tick timer in exactly the same way as the hardware timers. You can configure the way how the `tick()` function is called in the config file. See [[here|Configuration#tck-yield-settings]] for the corresponding description. 
+
+Usage:
 ```c++
 PeriodicTimer t1(TCK), t2(TCK);
 OneShotTimer  t3(TCK);
 
 void setup()
 {
-    t1.begin(callback1,200);
-    t2.begin(callback2,20'000'000);
+    t1.begin(callback1, 200);
+    t2.begin(callback2, 20'000'000);
     t3.begin(callback3);
 }
 ```
@@ -55,4 +78,4 @@ void setup()
 - Due to the weak coupling of peripheral to the ARM core the hardware timers of the Teensy 4.0 are not very efficient. (e.g. [https://forum.pjrc.com/threads/57959-Teensy-4-IntervalTimer-Max-Speed](https://forum.pjrc.com/threads/57959-Teensy-4-IntervalTimer-Max-Speed?p=218577&viewfull=1#post218577)). Given the very fast ARM core of the T4.0 controller the tick timers can be more effective and faster than the hardware timers on this board.
 
 **Caveats:**
-- The tick timers only work if TeensyTimerTool can call the *tick* function with a high frequency. This means if you can not avoid long blocking tasks the tick timers might not work for you. (Please note: ```delay()``` or other functions calling ```yield()``` in the background are perfectly fine to use.)
+The tick timers only work if TeensyTimerTool can call the *tick* function with a high frequency. This means, if you can not avoid long blocking tasks the tick timers might not work for you. (Please note: ```delay()``` or other functions calling ```yield()``` in the background are perfectly fine to use.)
