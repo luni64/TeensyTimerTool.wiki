@@ -107,9 +107,9 @@ The USE_GPT_PID_150MHz setting determines if the GPT and PIT should use a 24MHz 
 To run the software timers the function `TeensyTimerTool::TCK_t::tick()` needs to be called as often as possible. Per default the TeensyTimerTool changes the stock yield() function to automatically do this for you. With the following settings you can select a different tick strategy. 
 
 - YIELD_OPTIMIZED    
-This is the default setting. The library generates a `yield()` function which only ticks the software timers.
+The library generates a `yield()` function which only ticks the software timers. This is the recommended setting if you don't use the event responder or serial events. The only reason why this is not the standard setting is to avoid confusion for users using serial events. 
 
-- YIELD_STANDARD    
+- YIELD_STANDARD (Default setting)   
 Choose this setting if you need the special functionality of the standard `yield()` function. The library generates a yield function which does exactly the same as the stock yield function (i.e., calling the SerialEvents and EventResponder handlers) and adds a call to the timer tick function at the end. Since the standard yield functionality generates significant overhead I recommend to use this setting only if you really use it. 
 
 - YIELD_NONE     
