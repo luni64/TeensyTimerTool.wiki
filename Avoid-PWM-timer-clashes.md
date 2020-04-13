@@ -1,8 +1,6 @@
-The core library uses various hardware timers to provide PWM functionality. If you allocate one of these timers with the TeensyTimerTool the corresponding pins necessarily are not able to do PWM anymore. So, if you need PWM on a pin, make sure not to allocate the corresponding timer. 
+The core library uses various hardware timers to provide PWM functionality. If you allocate one of these timers with the TeensyTimerTool the corresponding pins necessarily are not able to do PWM anymore. **So, if you need PWM on a pin, make sure not to allocate the corresponding timer.** You can find a table showing which PWM pin uses which timer [here](https://www.pjrc.com/teensy/td_pulse.html) (scroll down to the PWM frequency chapter). Unfortunately this table only has information for the T3.x boards. 
 
-You can find a table showing which PWM pin uses which timer [here](https://www.pjrc.com/teensy/td_pulse.html) (scroll down to the PWM frequency chapter). Unfortunately this table only has information for the T3.x boards. 
-
-However, using sketch below you can also print out that information yourself. In addition to the PWM timer it prints information about GPIO register for the pins. The output is conveniently sorted in 3 ways. You can download the complete sources here https://github.com/luni64/TeensyTimerTool/tree/master/examples/PinInformation. 
+However, using the sketch below you can easily print out that information for all ARM based Teensies yourself. In addition to the used PWM timer the sketch prints information about GPIO register for the pins. The output is conveniently sorted in 3 ways. You can download the complete sources here https://github.com/luni64/TeensyTimerTool/tree/master/examples/PinInformation. 
 
 ```c++
 #include "PinInfo.h"
