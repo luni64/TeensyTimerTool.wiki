@@ -61,9 +61,8 @@ void printPins(PinInfo* pins[], unsigned nrOfPins)
 
 ### Teensy 4
 
-```
--------------------------------
-    Sorted by pin number
+#### Sorted by pin number
+
 Pin |  GPIO Reg  |  PWM timer
 ----|------------|-------------
 00  |  GPIO6_03  |  FLEX_PWM1 
@@ -107,8 +106,7 @@ Pin |  GPIO Reg  |  PWM timer
 38  |  GPIO8_17  |  FLEX_PWM1 
 39  |  GPIO8_16  |  FLEX_PWM1 
 
--------------------------------
-     Sorted by PWM timer
+#### Sorted by PWM timer
 Pin |  GPIO Reg  |  PWM timer
 ----|------------|-------------
 12  |  GPIO7_01  |  QUAD1     
@@ -152,8 +150,7 @@ Pin |  GPIO Reg  |  PWM timer
 20  |  GPIO6_26  |  no pwm    
 16  |  GPIO6_23  |  no pwm    
 
--------------------------------
-   Sorted by GPIO register:        
+#### Sorted by GPIO register:        
 Pin |  GPIO Reg  |  PWM timer
 ----|------------|-------------
 01  |  GPIO6_02  |  FLEX_PWM1 
@@ -196,12 +193,10 @@ Pin |  GPIO Reg  |  PWM timer
 33  |  GPIO9_07  |  FLEX_PWM2 
 05  |  GPIO9_08  |  FLEX_PWM2 
 29  |  GPIO9_31  |  FLEX_PWM3 
-```
+
 ### Teensy 3.6
 
-```
--------------------------------
-    Sorted by pin number
+#### Sorted by pin number
 Pin |  GPIO Reg  |  PWM timer
 ----|------------|-------------
 00  |  GPIO1_16  |  none      
@@ -269,8 +264,8 @@ Pin |  GPIO Reg  |  PWM timer
 62  |  GPIO4_04  |  none      
 63  |  GPIO4_05  |  none      
 
--------------------------------
-     Sorted by PWM timer
+
+#### Sorted by PWM timer
 Pin |  GPIO Reg  |  PWM timer
 ----|------------|-------------
 17  |  GPIO1_01  |  TPM1      
@@ -338,8 +333,8 @@ Pin |  GPIO Reg  |  PWM timer
 41  |  GPIO0_29  |  none      
 42  |  GPIO0_26  |  none      
 
--------------------------------
-   Sorted by GPIO register:        
+
+#### Sorted by GPIO register:        
 Pin |  GPIO Reg  |  PWM timer
 ----|------------|-------------
 25  |  GPIO0_05  |  none      
@@ -406,5 +401,5 @@ Pin |  GPIO Reg  |  PWM timer
 33  |  GPIO4_24  |  none      
 34  |  GPIO4_25  |  none      
 24  |  GPIO4_26  |  none      
-```
+
 
