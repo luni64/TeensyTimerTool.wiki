@@ -6,15 +6,21 @@ To change settings for all sketches you can edit the file ./src/defautConfig.h i
 
 ## Project scope settings
 
+
+---
+**Please Note:** Project scope settings currently don't work with the Arduino IDE. However, they work perfectly with platformIO and VisualTeensy!
+
+---
+
 Instead of changing global settings in defaultConfig.h you can also copy the file to your sketch folder and rename it to 'userConfig.h'. If TeensyTimerTool finds this file it will read it instead of the default config.
 
 *Note: After copying the config file to the sketch folder a clean rebuild is required to detect the change. Of course, this rebuild is only necessary once after copying the file. Subsequent config changes will be detected by your build system as usual and do not require a clean rebuild.*
 
 #### How to initiate a clean rebuild
 
-- **Arduino IDE**: After closing and reopening the IDE, the next build should be from scratch. If not, delete the temporary build and cache folders and restart the IDE. 
+- **Arduino IDE**: Doesn't work since it doesn't include headers from the sketch directory :-(
 - **VisualTeensy**: Select *Clean* from the build menu (`CTRL+SHIFT+B`).
-- **PlatformIO**: Any info anyone?
+- **PlatformIO**: In standard configuration it starts a rebuild if you add a file automatically. So, nothing special to do. In any case, you can trigger a clean rebuild from the 'Project Tasks'. 
 
 ### Available settings
 
