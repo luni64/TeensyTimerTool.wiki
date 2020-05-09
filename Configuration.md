@@ -11,7 +11,7 @@ Instead of changing global settings in defaultConfig.h you can also copy the fil
 Please note the following platform depended instructions:
 
 #### PlatformIO
-In standard configuration PlatformIO will find your user config file an will do a clean rebuild after you copied the file.
+In standard configuration PlatformIO will find your user config file and will do a clean rebuild after you copied the file.
 So, for PlatformIO, project scope settings will work out of the box just copy the defaultConfig file as described above and you are done.
 
 #### VisualTeensy
