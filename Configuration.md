@@ -6,21 +6,25 @@ To change settings for all sketches you can edit the file ./src/defautConfig.h i
 
 ## Project scope settings
 
+Instead of changing global settings in defaultConfig.h you can also copy the file to your sketch folder and rename it to 'userConfig.h'. If TeensyTimerTool finds this file it will read its contents instead of the default config.
 
----
-**Please Note:** Project scope settings currently don't work with the Arduino IDE. However, they work perfectly with platformIO and VisualTeensy!
+Please note the following platform depended instructions:
 
----
+#### PlatformIO
+In standard configuration PlatformIO will find your user config file an will do a clean rebuild after you copied the file.
+So, for PlatformIO, project scope settings will work out of the box just copy the defaultConfig file as described above and you are done.
 
-Instead of changing global settings in defaultConfig.h you can also copy the file to your sketch folder and rename it to 'userConfig.h'. If TeensyTimerTool finds this file it will read it instead of the default config.
+#### VisualTeensy
+VisualTeensy will also find your user config file. Just do a `Build|Clean` followed by a normal `Build` once you copied the config file and you are done.
 
-*Note: After copying the config file to the sketch folder a clean rebuild is required to detect the change. Of course, this rebuild is only necessary once after copying the file. Subsequent config changes will be detected by your build system as usual and do not require a clean rebuild.*
+#### Arduino IDE
+The Arduino IDE / Teensyduino does not include the current sketch in the list of header search folders. Thus, the compiler will not find the user configuration file and can't read its contents.
 
-#### How to initiate a clean rebuild
+**Workaround:** The Arduino builder allows to override some settings done in platform.txt by copying a platform.local.txt into the architecture folder.
 
-- **Arduino IDE**: Doesn't work since it doesn't include headers from the sketch directory :-(
-- **VisualTeensy**: Select *Clean* from the build menu (`CTRL+SHIFT+B`).
-- **PlatformIO**: In standard configuration it starts a rebuild if you add a file automatically. So, nothing special to do. In any case, you can trigger a clean rebuild from the 'Project Tasks'. 
+Here a link to a platform.local.txt which adds the sketch folder to the include search folders: [platform.local.txt](extras/platform.local.txt). You need to copy that file into the same folder where you find platform.txt. I.e, into `<arduino>/hardware/teensy/avr/`. After that Arduino will find your user config file. A restart of the IDE might be necessary.
+
+
 
 ### Available settings
 
@@ -110,22 +114,22 @@ You can change this settings to fit your needs.
 The TMR timers are clocked with 150MHz. Since these timers are only 16bit wide you'd get a maximum period of ```1/150MHz * 2^16 = 437µs```. For longer periods the timer clock can be pre scaled using TMR_DEFAULT_PSC. Setting this to PSC_1 ... PSC_128  pre-scales the clock by 1,2,4,...128 respectively. Using say PSC_128 you'd get `128/150MHz = 0.853µs` per tick and a maximum period of `128/150MHz * 2^16 = 55.9ms`.
 
 ### Pre-Scaling the FTM channels
-The FTM timers are clocked with F_BUS. Since these timers are only 16bit wide you'd get a maximum period of ```1/F_BUS * 2^16 = 1.36ms``` (assuming the standard F_BUS of 48MHz). For longer periods you can prescale the timer clock using the FTM_DEFAULT_PSC. Setting this to PSC_1 ... PSC_128 leads to a pre-scale value of 1,2,4,...128 respectively. Using say PSC_128 and F_BUS = 48MHz you'd get `128/F_BUS = 2.66µs` per tick and a maximum period of `128/F_BUS * 2^16 = 175ms`. Setting FTM_DEFAULT_PSC to PSC_AUTO uses an automatically calculated prescale value which tries to generate about 0.5µs timer ticks regardless of the used bus frequency F_BUS. 
+The FTM timers are clocked with F_BUS. Since these timers are only 16bit wide you'd get a maximum period of ```1/F_BUS * 2^16 = 1.36ms``` (assuming the standard F_BUS of 48MHz). For longer periods you can prescale the timer clock using the FTM_DEFAULT_PSC. Setting this to PSC_1 ... PSC_128 leads to a pre-scale value of 1,2,4,...128 respectively. Using say PSC_128 and F_BUS = 48MHz you'd get `128/F_BUS = 2.66µs` per tick and a maximum period of `128/F_BUS * 2^16 = 175ms`. Setting FTM_DEFAULT_PSC to PSC_AUTO uses an automatically calculated prescale value which tries to generate about 0.5µs timer ticks regardless of the used bus frequency F_BUS.
 
 ### Clock setting for the GPT and PIT timers
 The USE_GPT_PID_150MHz setting determines if the GPT and PIT should use a 24MHz (default) or 150MHz clock. Please note that there is no possibility to change the clock for GPT or PIT individually. Changing this setting will also change the clock for the stock IntervalTimers.
 
 ### TCK yield() settings
-To run the software timers the function `TeensyTimerTool::TCK_t::tick()` needs to be called as often as possible. Per default the TeensyTimerTool changes the stock yield() function to automatically do this for you. With the following settings you can select a different tick strategy. 
+To run the software timers the function `TeensyTimerTool::TCK_t::tick()` needs to be called as often as possible. Per default the TeensyTimerTool changes the stock yield() function to automatically do this for you. With the following settings you can select a different tick strategy.
 
-- YIELD_OPTIMIZED    
-The library generates a `yield()` function which only ticks the software timers. This is the recommended setting if you don't use the event responder or serial events. The only reason why this is not the standard setting is to avoid confusion for users using serial events. 
+- YIELD_OPTIMIZED
+The library generates a `yield()` function which only ticks the software timers. This is the recommended setting if you don't use the event responder or serial events. The only reason why this is not the standard setting is to avoid confusion for users using serial events.
 
-- YIELD_STANDARD (Default setting)   
-Choose this setting if you need the special functionality of the standard `yield()` function. The library generates a yield function which does exactly the same as the stock yield function (i.e., calling the SerialEvents and EventResponder handlers) and adds a call to the timer tick function at the end. Since the standard yield functionality generates significant overhead I recommend to use this setting only if you really use it. 
+- YIELD_STANDARD (Default setting)
+Choose this setting if you need the special functionality of the standard `yield()` function. The library generates a yield function which does exactly the same as the stock yield function (i.e., calling the SerialEvents and EventResponder handlers) and adds a call to the timer tick function at the end. Since the standard yield functionality generates significant overhead I recommend to use this setting only if you really use it.
 
-- YIELD_NONE     
-Use this setting if you want to call `TeensyTimerTool::TCK_t::tick()` yourself. In this case TeensyTimerTool does not touch the stock `yield()` at all. 
+- YIELD_NONE
+Use this setting if you want to call `TeensyTimerTool::TCK_t::tick()` yourself. In this case TeensyTimerTool does not touch the stock `yield()` at all.
 
 ## Callback Type
 This setting allows for switching the standard std::function interface for callbacks to the traditional void (f*)() function pointer interface. In some cases the function pointer interfaces is more efficient than the std::function interface. But of course you will loose all the benefits described in the callback chapter above.
