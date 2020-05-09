@@ -24,6 +24,7 @@ The Arduino IDE / Teensyduino does not include the current sketch in the list of
 
 Here a link to a platform.local.txt which adds the sketch folder to the include search folders: [platform.local.txt](extras/platform.local.txt) (right click -> save link). You need to copy that file into the same folder where you find platform.txt. I.e, into `<arduino>/hardware/teensy/avr/`. After that Arduino will find your user config file. A restart of the IDE might be necessary.
 
+BTW: platform.local.txt will survive an update of Teensyduino and Arduino. If you want to deactivate it just rename or delete the file. 
 
 
 ### Available settings
