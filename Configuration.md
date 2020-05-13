@@ -43,13 +43,16 @@ namespace TeensyTimerTool
 #if defined(ARDUINO_TEENSY40)
     TimerGenerator* const timerPool[] = {GPT1, GPT2, TMR1, TMR2, TMR3, TMR4, TCK};
 
+#elif defined(ARDUINO_TEENSY41)
+    TimerGenerator* const timerPool[] = {GPT1, GPT2, TMR1, TMR2, TMR3, TMR4, TCK};
+
 #elif defined(ARDUINO_TEENSY36)
     TimerGenerator* const timerPool[] = {FTM0, FTM1, FTM2, FTM3, FTM4, TCK};
 
 #elif defined(ARDUINO_TEENSY35)
     TimerGenerator* const timerPool[] = {FTM0, FTM1, FTM2, FTM3, TCK};
 
-#elif defined(ARDUINO_TEENSY31)
+#elif defined(ARDUINO_TEENSY31) || defined(ARDUINO_TEENSY32)
     TimerGenerator* const timerPool[] = {FTM0, FTM1, FTM2, TCK};
 
 #elif defined(ARDUINO_TEENSY30)
@@ -70,21 +73,28 @@ namespace TeensyTimerTool
 // Default settings for various timers
 
 // TMR (QUAD)
-    constexpr int TMR_DEFAULT_PSC = PSC_128; // Allowed prescaling values: PSC_1, PSC_2, PSC_4 ... PSC_128, clock = 150MHz
+    constexpr int TMR_DEFAULT_PSC = PSC_128;  // Allowed prescaling values: PSC_1, PSC_2, PSC_4 ... PSC_128, clock = 150MHz
 
 // FTM
-    constexpr int FTM_DEFAULT_PSC = PSC_AUTO;     // Allowed prescaling values: PSC_Auto, PSC_1, PSC_2, PSC_4 ... PSC_128, clock = FBUS
+    constexpr int FTM_DEFAULT_PSC[] =         // Allowed prescaling values: PSC_AUTO, PSC_1, PSC_2, PSC_4 ... PSC_128, clock = FBUS
+    {                                         // (PSC_AUTO adjusts prescaler to get roughly 2 timer ticks per µs)
+        /*FTM0*/ PSC_AUTO,
+        /*FTM1*/ PSC_AUTO,
+        /*FTM2*/ PSC_AUTO,
+        /*FTM3*/ PSC_AUTO
+    };
+
 
 // GPT & PID
-    constexpr bool USE_GPT_PIT_150MHz = false;    // changes the clock source for GPT and PIT from 24MHz (standard) to 150MHz, might have side effects!
+    constexpr bool USE_GPT_PIT_150MHz = false;// changes the clock source for GPT and PIT from 24MHz (standard) to 150MHz, might have side effects!
 
 // TCK
-    constexpr unsigned NR_OF_TCK_TIMERS = 20;     // How many TCK timers shall be available
+    constexpr unsigned NR_OF_TCK_TIMERS = 20; // How many TCK timers shall be available
 
-    #define YIELD_TYPE  YIELD_STANDARD            // Select the required yield strategy from the list below
-                                                  // YIELD_NONE:      lib doesn't touch yield. Make sure to call TeensyTimerTool::tick as often as possible
-                                                  // YIELD_STANDARD:  uses the standard yield function and adds a call to TeensyTimerTool::tick(). Lots of overhead in yield...
-                                                  // YIELD_OPTIMIZED: generate an optimized yield which only calls TeensyTimerTool::Tick()  (recommended if you don't use SerialEvents)
+    #define YIELD_TYPE  YIELD_STANDARD        // Select the required yield strategy from the list below
+                                              // YIELD_NONE:      lib doesn't touch yield. Make sure to call TeensyTimerTool::tick as often as possible
+                                              // YIELD_STANDARD:  uses the standard yield function and adds a call to TeensyTimerTool::tick(). Lots of overhead in yield...
+                                              // YIELD_OPTIMIZED: generate an optimized yield which only calls TeensyTimerTool::Tick()  (recommended if you don't use SerialEvents)
 
 
 //--------------------------------------------------------------------------------------------
@@ -99,6 +109,7 @@ namespace TeensyTimerTool
 // Uncomment if you need access to advanced features
 
 //   #define ENABLE_ADVANCED_FEATURES
+}
 }
 ```
 ## TimerPool Settings
@@ -116,6 +127,7 @@ The TMR timers are clocked with 150MHz. Since these timers are only 16bit wide y
 
 ### Pre-Scaling the FTM channels
 The FTM timers are clocked with F_BUS. Since these timers are only 16bit wide you'd get a maximum period of ```1/F_BUS * 2^16 = 1.36ms``` (assuming the standard F_BUS of 48MHz). For longer periods you can prescale the timer clock using the FTM_DEFAULT_PSC. Setting this to PSC_1 ... PSC_128 leads to a pre-scale value of 1,2,4,...128 respectively. Using say PSC_128 and F_BUS = 48MHz you'd get `128/F_BUS = 2.66µs` per tick and a maximum period of `128/F_BUS * 2^16 = 175ms`. Setting FTM_DEFAULT_PSC to PSC_AUTO uses an automatically calculated prescale value which tries to generate about 0.5µs timer ticks regardless of the used bus frequency F_BUS.
+You can do this setting for each FTM counter module.
 
 ### Clock setting for the GPT and PIT timers
 The USE_GPT_PID_150MHz setting determines if the GPT and PIT should use a 24MHz (default) or 150MHz clock. Please note that there is no possibility to change the clock for GPT or PIT individually. Changing this setting will also change the clock for the stock IntervalTimers.
