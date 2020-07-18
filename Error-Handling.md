@@ -61,7 +61,7 @@ OneShotTimer t1(FTM1), t2(FTM1), t3(FTM1)
 
 void setup()
 {
-    Timer::attachErrFunc(panic);
+    TeensyTimerTool::attachErrFunc(panic);
 
     while(!Serial);
     pinMode(LED_BUILTIN, OUTPUT);
@@ -102,7 +102,7 @@ OneShotTimer t1(FTM1), t2(FTM1), t3(FTM1)
 
 void setup()
 {
-    OneShotTimer::attachErrFunc(ErrorHandler(Serial));
+    TeensyTimerTool::attachErrFunc(ErrorHandler(Serial));
 
     while(!Serial);
     pinMode(LED_BUILTIN, OUTPUT);
