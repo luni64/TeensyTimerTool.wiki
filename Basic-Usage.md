@@ -54,7 +54,7 @@ void callback() // switch off LED
 ```
 
 ## Finding out the maximum timer period
-The maximum possible timer period depends on the frequency the timer is clocked with and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds. 
+The maximum possible timer period depends on the frequency the timer is clocked with, possibly applied prescalers and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds. 
 
 Here a small T4.x sketch which prints out this information for the timers currently available with the TeensyTimerTool. The sketch was run in standard configuration, i.e., F_CPU=600MHz, GPT & PIT @24MHz, QUAD @150MHz with prescaler: PSC_AUTO. Information about the used timers can be found in the chapter [[Supported Timers]].
 
