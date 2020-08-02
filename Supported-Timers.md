@@ -7,6 +7,7 @@ The following table shows available timers for the Teensy boards. Entries show m
 |PIT1...PITn |Periodic Timer        |32bit| 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
 |FTM1...FTMn |Flex Timer            |16bit| -    |  20  |  20  | 12   |  -   |
 |TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
+|TCK64       |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
 
 
 ### <a name='GPT-GeneralPurposeTimer'></a>GPT - General Purpose Timer
@@ -61,6 +62,7 @@ OneShotTimer  t3(FTM1);           // First channel of the FTM1 module.
 ### <a name='TCK-TickTimer'></a>TCK - Tick Timer
 The tick timer is a 32bit software timer. Instead of using one of the built in hardware timer modules it relies on calling a `tick()` function as often as possible.  The `tick()` function checks the cycle counter to determine if the callback function needs to be called. In the default configuration, calling `tick()` is automatically handled by TeensyTimerTool in the `yield()` function. Thus, you can use the tick timer in exactly the same way as the hardware timers. You can configure the way how the `tick()` function is called in the config file. See [[here|Configuration#tck-yield-settings]] for the corresponding description. 
 
+
 Usage:
 ```c++
 PeriodicTimer t1(TCK), t2(TCK);
@@ -80,3 +82,6 @@ void setup()
 
 **Caveats:**
 The tick timers only work if TeensyTimerTool can call the *tick* function with a high frequency. This means, if you can not avoid long blocking tasks the tick timers might not work for you. (Please note: ```delay()``` or other functions calling ```yield()``` in the background are perfectly fine to use.)
+
+### <a name='TCK64-TickTimer'></a>TCK64 64bit Tick Timer
+The TCK64 timer is a 64bit software timer. It works exactly like the normal TCK timers but extends the internally used counter variable to 64bit. Thus, periods of more than one hour (depending on the clock frequency) are possible. 
