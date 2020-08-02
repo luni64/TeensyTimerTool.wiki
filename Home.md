@@ -8,6 +8,7 @@ TeensyTimerTool is a library that provides a generic, easy to use interface to t
   - [[PIT Periodic Interval Timer (T4.X)|Supported-Timers#pit---periodic-timer]] 
   - [[FTM Flex Timer Modules (T3.X)|Supported-Timers#ftm---flex-timer-module]]
   - [[TCK Software Timers  (all)|Supported-Timers#tck---tick-timer]]
+  - [[TCK64 Software Timers (T3.x, T4.x)|Supported-Timers#tck64---tick-timer]]
 - [[Avoid PWM Timer Clashes]]
 - [[Callbacks]]  
   - [[Traditional Callbacks|Callbacks#traditional-callbacks]]
