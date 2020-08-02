@@ -63,7 +63,7 @@ Here a small T4.x sketch which prints out this information for the timers curren
 using namespace TeensyTimerTool;
 
 PeriodicTimer t1(TCK);
-PeriodicTimer t2(TCK64);  // <-- new
+PeriodicTimer t2(TCK64);  
 PeriodicTimer t3(GPT1);
 PeriodicTimer t4(TMR3);
 PeriodicTimer t5(PIT);
