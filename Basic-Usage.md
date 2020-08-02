@@ -53,6 +53,57 @@ void callback() // switch off LED
 }
 ```
 
+## Starting and stopping timers
+
+All timers can be stopped and restarted with their `start()`and `stop()`functions. Here an example how to use this functionality:
+
+```c++
+#include "TeensyTimerTool.h"
+using namespace TeensyTimerTool;
+
+PeriodicTimer t1;
+
+void setup()
+{  
+    pinMode(13, OUTPUT);
+
+    t1.begin([] { digitalToggleFast(13); }, 50'000); //Blink, using a lambda function (see chapter Callbacks for more info)
+
+    delay(2000);  // stop timer after 2s
+    t1.stop();
+
+    delay(2000);  // restart after 2s
+    t1.start();
+}
+
+void loop()
+{
+}
+```
+## Begin Timer in Stopped mode
+If you want to initialize a timer without actually starting it you can use the optional `bool start` parameter of its `begin` function. 
+
+```c++
+#include "TeensyTimerTool.h"
+using namespace TeensyTimerTool;
+
+PeriodicTimer t1;
+
+void setup()
+{   
+    pinMode(13, OUTPUT);
+
+    t1.begin([] { digitalToggleFast(13); }, 50'000, false); // prepare timer but don't start (last parameter = false)
+
+    delay(2000);  // start timer after 2s
+    t1.start();
+}
+
+void loop()
+{
+}
+```
+
 ## Finding out the maximum timer period
 The maximum possible timer period depends on the frequency the timer is clocked with, possibly applied prescalers and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds. 
 
