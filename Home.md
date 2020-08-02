@@ -2,6 +2,8 @@ TeensyTimerTool is a library that provides a generic, easy to use interface to t
 - [[Basic Usage]]   
   - [[Periodic Timers|Basic-Usage#periodic-timers]]
   - [[One Shot Timers|Basic-Usage#one-shot-timers]]
+  - [[Starting and stopping timers|Basic-Usage#starting-and-stopping-timers]]
+  - [[Begin timer in stopped mode|Basic-Usage#begin-timer-in-stopped-mode]]
   - [[Finding out the maximum timer period|Basic-Usage#finding-out-the-maximum-timer-period]]
 - [[Supported Timers]]   
   - [[GPT General Purpose Timer (T4.X)|Supported-Timers#gpt---general-purpose-timer]]
