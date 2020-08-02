@@ -52,3 +52,50 @@ void callback() // switch off LED
     digitalWriteFast(LED_BUILTIN, LOW);
 }
 ```
+
+## Finding out the maximum timer period
+The maximum possible timer period depends on the frequency the timer is clocked with and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds. 
+
+Here a small T4.x sketch which prints out this information for the timers currently available with the TeensyTimerTool. The sketch was run in standard configuration, i.e., F_CPU=600MHz, GPT & PIT @24MHz, QUAD @150MHz with prescaler: PSC_AUTO. Information about the used timers can be found in the chapter [[Supported Timers]].
+
+```c++
+#include "TeensyTimerTool.h"
+using namespace TeensyTimerTool;
+
+PeriodicTimer t1(TCK);
+PeriodicTimer t2(TCK64);  // <-- new
+PeriodicTimer t3(GPT1);
+PeriodicTimer t4(TMR3);
+PeriodicTimer t5(PIT);
+
+void empty(){}
+
+void setup()
+{
+    while (!Serial) {}
+
+    t1.begin(empty, 1'000);
+    t2.begin(empty, 1'000);
+    t3.begin(empty, 1'000);
+    t4.begin(empty, 1'000);
+    t5.begin(empty, 1'000);
+
+    Serial.printf("TCK:           %8.3f seconds\n", t1.getMaxPeriod());
+    Serial.printf("TCK64:         %8.3f seconds\n", t2.getMaxPeriod());    
+    Serial.printf("GPT(@24MHz)    %8.3f seconds\n", t3.getMaxPeriod());
+    Serial.printf("QUAD(PSC_AUTO) %8.3f seconds\n", t4.getMaxPeriod());
+    Serial.printf("PIT(@24MHz)    %8.3f seconds\n", t5.getMaxPeriod());    
+}
+
+void loop()
+{
+}
+```
+And here the output
+```
+TCK:              6.711 seconds
+TCK64:         4294.967 seconds
+GPT(@24MHz)     178.957 seconds
+QUAD(PSC_AUTO)    0.056 seconds
+PIT(@24MHz)     178.957 seconds
+```
