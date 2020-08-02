@@ -83,5 +83,5 @@ void setup()
 **Caveats:**
 The tick timers only work if TeensyTimerTool can call the *tick* function with a high frequency. This means, if you can not avoid long blocking tasks the tick timers might not work for you. (Please note: ```delay()``` or other functions calling ```yield()``` in the background are perfectly fine to use.)
 
-### <a name='TCK64-TickTimer'></a>TCK64 64bit Tick Timer
+### <a name='TCK64-TickTimer'></a>TCK64 - 64bit Tick Timer
 The TCK64 timer is a 64bit software timer. It works exactly like the normal TCK timers but extends the internally used counter variable to 64bit. Thus, periods of more than one hour (depending on the clock frequency) are possible. 
