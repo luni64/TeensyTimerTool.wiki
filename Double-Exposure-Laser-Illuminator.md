@@ -7,12 +7,12 @@ The following image shows the setup and a timing diagram.
 
 [[https://github.com/luni64/TeensyTimerTool/wiki/ExamplesFiles/DoubleExposure/overview.png]]
 
-| |  |
+|Time| Value  |
 |-|-:|
-|t<sub>warmup</sub>    |= 140 µs|
-|t<sub>cam-delay</sub> |= 125 µs|
-|t<sub>int</sub>       |= 30 µs|
-|t<sub>p</sub>         |= 10 µs|
+|t<sub>warmup</sub>    | 140 µs|
+|t<sub>cam-delay</sub> | 125 µs|
+|t<sub>int</sub>       | 30 µs|
+|t<sub>p</sub>         | 10 µs|
 
 <br><br>
 
