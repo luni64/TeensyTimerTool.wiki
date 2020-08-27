@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg8"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"
+   sodipodi:docname="overview.svg">
+  <defs
+     id="defs2">
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker3021"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mend">
+      <path
+         transform="scale(0.4) rotate(180) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path3019" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker2879"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mend">
+      <path
+         transform="scale(0.4) rotate(180) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path2877" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker2701"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path2699"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker2379"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path2377"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker2091"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mend"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4) rotate(180) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path2089" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker1775"
+       style="overflow:visible;"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path1773"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker3626"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path3624"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker3308"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mend">
+      <path
+         transform="scale(0.4) rotate(180) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path3306" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker3128"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mend">
+      <path
+         transform="scale(0.4) rotate(180) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path3126" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker3052"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path3050"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker2036"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mend"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4) rotate(180) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path2034" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker1258"
+       style="overflow:visible;"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path1256"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="Arrow2Mstart"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow2Mstart">
+      <path
+         transform="scale(0.6) translate(0,0)"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#000000;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         id="path958" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.4"
+     inkscape:cx="-362.88606"
+     inkscape:cy="807.82182"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     showborder="false"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:snap-global="true"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:#150000;stroke-width:0.329;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="rect3694"
+       width="175.4926"
+       height="122.35751"
+       x="-142.18588"
+       y="15.59956"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <g
+       id="g1547"
+       transform="matrix(0.79290201,0,0,0.79290201,-40.710645,24.981272)"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401">
+      <g
+         style="opacity:1;fill:#0000ff;fill-opacity:0.51758794"
+         id="g953"
+         transform="rotate(90,-54.986364,-23.298689)">
+        <path
+           style="opacity:1;vector-effect:none;fill:#0000ff;fill-opacity:0.51758794;stroke:none;stroke-width:0.38737363px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           d="m -2.3299264,72.548373 79.1438114,8.9415 1.679116,-17.823932 z"
+           id="path951"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="cccc" />
+      </g>
+      <g
+         transform="matrix(0,1,1,0,-242.90913,-18.645315)"
+         id="g905">
+        <g
+           style="fill:#dfa46f;fill-opacity:1"
+           id="g899">
+          <rect
+             style="fill:#dfa46f;fill-opacity:1;stroke:#1a1a1a;stroke-width:0.66499996;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+             id="rect895"
+             width="2.6726952"
+             height="4.9444861"
+             x="55.859333"
+             y="89.331573" />
+          <rect
+             style="fill:#dfa46f;fill-opacity:1;stroke:#1a1a1a;stroke-width:0.66499996;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+             id="rect897"
+             width="28.865108"
+             height="12.561667"
+             x="27.261492"
+             y="85.857071" />
+        </g>
+      </g>
+      <g
+         style="opacity:1;fill:#0000ff;fill-opacity:0.51758794"
+         transform="translate(-169.04798,-4.2763128)"
+         id="g947">
+        <path
+           style="opacity:1;vector-effect:none;fill:#0000ff;fill-opacity:0.51758794;stroke:none;stroke-width:0.38737363px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           d="m -27.453262,72.620135 41.685365,-3.933315 7.011622,7.416628 z"
+           id="path923"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="cccc" />
+        <path
+           sodipodi:nodetypes="ccccc"
+           inkscape:connector-curvature="0"
+           id="path955"
+           d="m 8.9946361,113.02613 5.3711009,-44.205676 8.684839,8.358212 4.419885,37.461494 z"
+           style="opacity:1;vector-effect:none;fill:#0000ff;fill-opacity:0.51758794;stroke:none;stroke-width:0.38737363px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         id="path941"
+         d="m -157.2963,61.87365 13.08335,13.083351"
+         style="opacity:1;vector-effect:none;fill:#808080;fill-opacity:1;stroke:#7e7e7e;stroke-width:1.00999999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path921"
+         d="m -155.76176,97.93891 13.66342,0.75313 0.85561,8.04889 -2.13391,16.29792 -10.70792,-11.23672 -15.95422,-0.76701 7.43865,-10.90329 9.74054,7.87931 z"
+         style="opacity:1;vector-effect:none;fill:#cccccc;fill-opacity:0.96984923;stroke:#000000;stroke-width:0.31673712px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      <g
+         transform="translate(-248.02612,-23.519718)"
+         id="g879"
+         style="fill:#dfa46f;fill-opacity:1">
+        <rect
+           y="89.331573"
+           x="55.859333"
+           height="4.9444861"
+           width="2.6726952"
+           id="rect875"
+           style="fill:#dfa46f;fill-opacity:1;stroke:#1a1a1a;stroke-width:0.66499996;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+        <rect
+           y="85.857071"
+           x="27.261492"
+           height="12.561667"
+           width="28.865108"
+           id="rect877"
+           style="fill:#dfa46f;fill-opacity:1;stroke:#1a1a1a;stroke-width:0.66499996;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      </g>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-weight:normal;font-size:4.93888855px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         x="-215.15196"
+         y="70.088173"
+         id="text883"><tspan
+           sodipodi:role="line"
+           id="tspan881"
+           x="-215.15196"
+           y="70.088173"
+           style="fill:#009c00;fill-opacity:1;stroke-width:0.26458332">Laser 1</tspan></text>
+      <text
+         transform="rotate(-90)"
+         id="text1135"
+         y="-149.23877"
+         x="-31.712626"
+         style="font-style:normal;font-weight:normal;font-size:4.93888855px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         xml:space="preserve"><tspan
+           style="fill:#0000ff;fill-opacity:1;stroke-width:0.26458332"
+           y="-149.23877"
+           x="-31.712626"
+           id="tspan1133"
+           sodipodi:role="line">Laser 2</tspan></text>
+      <g
+         transform="matrix(-1.0996735,0,0,0.79318272,-108.71212,33.473183)"
+         id="g1143">
+        <rect
+           style="opacity:1;fill:#666666;fill-opacity:0.96984923;stroke:#353535;stroke-width:0.26458332;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="rect1137"
+           width="2.6726952"
+           height="8.5526247"
+           x="65.21376"
+           y="90.096687"
+           ry="0" />
+        <rect
+           ry="0"
+           y="87.503761"
+           x="67.009148"
+           height="13.655303"
+           width="11.838618"
+           id="rect1139"
+           style="opacity:1;fill:#808080;fill-opacity:0.96984923;stroke:#353535;stroke-width:0.26458332;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      </g>
+      <text
+         id="text1147"
+         y="124.76966"
+         x="-166.95665"
+         style="font-style:normal;font-weight:normal;font-size:4.93888855px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         xml:space="preserve"><tspan
+           style="stroke-width:0.26458332"
+           y="124.76966"
+           x="-166.95665"
+           id="tspan1145"
+           sodipodi:role="line">Object</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-weight:normal;font-size:4.93888855px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         x="-198.47543"
+         y="120.95055"
+         id="text1151"><tspan
+           sodipodi:role="line"
+           id="tspan1149"
+           x="-198.47543"
+           y="120.95055"
+           style="stroke-width:0.26458332">Camera</tspan></text>
+    </g>
+    <path
+       sodipodi:nodetypes="cc"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#0000ff;stroke-width:0.3098408;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.92952233, 0.92952233;stroke-dashoffset:0;stroke-opacity:1"
+       d="m -22.317005,73.08612 0,59.61531"
+       id="path3032"
+       inkscape:connector-curvature="0"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path900"
+       d="m -74.152741,28.455408 0,103.150822"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#009c00;stroke-width:0.3098408;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.92952233, 0.92952233;stroke-dashoffset:0;stroke-opacity:1"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#009c00;stroke-width:0.3098408;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.92952233, 0.92952233;stroke-dashoffset:0;stroke-opacity:1"
+       d="m -107.84229,23.275351 0,18.119982"
+       id="path896"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path898"
+       d="m -66.213398,55.887723 0,-32.308375"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#009c00;stroke-width:0.3098408;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.92952233, 0.92952233;stroke-dashoffset:0;stroke-opacity:1"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#009c00;stroke-width:0.61968154;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m -116.86629,44.48921 h 8.19499 l 1.61128,-6.01333 h 6.70247 l 1.440111,6.013329 h 116.726462"
+       id="path815"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cccccc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="path839"
+       d="m -116.86629,57.878073 h 50.168768 l 1.611264,-6.01333 h 7.29716 l 1.611265,6.013329 h 73.986856"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#009c00;stroke-width:0.61968154;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#0000ff;stroke-width:0.61968154;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m -116.86629,101.78141 h 102.033111 l 1.611265,-6.013326 h 5.8300212 l 1.6112931,6.013326 h 23.4203877"
+       id="path857"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cccccc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       sodipodi:nodetypes="cccccccccc"
+       inkscape:connector-curvature="0"
+       id="path859"
+       d="m -116.86629,123.6909 41.892096,0 1.611265,-6.01333 h 21.831114 l 1.61128,6.01333 h 26.905838 l 1.611264,-6.01333 h 22.05636153 l 1.61126497,6.01333 h 15.3755945"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#7e0000;stroke-width:0.61968154;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-138.33194"
+       y="45.134987"
+       id="text863"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan861"
+         x="-138.33194"
+         y="45.134987"
+         style="fill:#009c00;fill-opacity:1;stroke-width:0.21980411">Pretrigger</tspan></text>
+    <text
+       id="text867"
+       y="58.63253"
+       x="-132.6396"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="fill:#009c00;fill-opacity:1;stroke-width:0.21980411"
+         y="58.63253"
+         x="-132.6396"
+         id="tspan865"
+         sodipodi:role="line">Trigger</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-138.63446"
+       y="88.999298"
+       id="text871"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan869"
+         x="-138.63446"
+         y="88.999298"
+         style="fill:#0000ff;fill-opacity:1;stroke-width:0.21980411">Pretrigger</tspan></text>
+    <text
+       id="text875"
+       y="102.85452"
+       x="-133.50908"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="fill:#0000ff;fill-opacity:1;stroke-width:0.21980411"
+         y="102.85452"
+         x="-133.50908"
+         id="tspan873"
+         sodipodi:role="line">Trigger</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#7e0000;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-137.33017"
+       y="122.57655"
+       id="text879"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan877"
+         x="-137.33017"
+         y="122.57655"
+         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411">Camera</tspan><tspan
+         sodipodi:role="line"
+         x="-137.33017"
+         y="127.70531"
+         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
+         id="tspan3610">Exposure</tspan><tspan
+         sodipodi:role="line"
+         x="-137.33017"
+         y="132.83408"
+         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
+         id="tspan3608" /></text>
+    <text
+       id="text912"
+       y="88.923134"
+       x="-57.446632"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.12533161"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="font-size:3.52777767px;stroke-width:0.12533161"
+         y="88.923134"
+         x="-57.446632"
+         id="tspan910"
+         sodipodi:role="line">t<tspan
+   style="font-size:3.52777767px;baseline-shift:sub"
+   id="tspan2261">p</tspan></tspan></text>
+    <path
+       sodipodi:nodetypes="cc"
+       inkscape:connector-curvature="0"
+       id="path3028"
+       d="m -60.302583,66.417955 v 19.648891"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#0000ff;stroke-width:0.3098408;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.92952233, 0.92952233;stroke-dashoffset:0;stroke-opacity:1"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       sodipodi:nodetypes="cc"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#0000ff;stroke-width:0.3098408;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.92952233, 0.92952233;stroke-dashoffset:0;stroke-opacity:1"
+       d="m -14.138016,98.68829 v -32.711914"
+       id="path3030"
+       inkscape:connector-curvature="0"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       id="text3036"
+       y="78.808357"
+       x="-51.718231"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.18296498"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="font-size:3.52777767px;stroke-width:0.18296498"
+         y="78.808357"
+         x="-51.718231"
+         id="tspan3034"
+         sodipodi:role="line">t<tspan
+   style="font-size:3.52777767px;baseline-shift:sub"
+   id="tspan2263">cam-delay</tspan></tspan></text>
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker2879)"
+       d="m -29.7897,77.885312 h 6.559772"
+       id="path3038"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path3040"
+       d="m -52.634127,77.885312 h -6.893854"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker3021)"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.18296498"
+       x="-45.933987"
+       y="71.439011"
+       id="text3044"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan3042"
+         x="-45.933987"
+         y="71.439011"
+         style="font-size:3.52777767px;stroke-width:0.18296498">t<tspan
+   style="font-size:3.52777767px;baseline-shift:sub"
+   id="tspan2265">warmup</tspan></tspan></text>
+    <path
+       sodipodi:nodetypes="cc"
+       inkscape:connector-curvature="0"
+       id="path3046"
+       d="m -28.592287,70.515958 h 13.679679"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker2091)"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       sodipodi:nodetypes="cc"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker2036)"
+       d="m -46.812465,70.515958 h -12.715516"
+       id="path3048"
+       inkscape:connector-curvature="0"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       sodipodi:nodetypes="cccccc"
+       inkscape:connector-curvature="0"
+       id="path855"
+       d="m -116.86629,88.392551 55.769809,0 1.611265,-6.01333 h 6.702436 l 1.440101,6.013329 h 68.982467"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#0000ff;stroke-width:0.61968154;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.17499995px;line-height:1.25;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.18296498"
+       x="-46.78727"
+       y="131.40825"
+       id="text3300"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         x="-46.78727"
+         y="131.40825"
+         style="font-size:3.17499995px;text-align:center;text-anchor:middle;stroke-width:0.18296498"
+         id="tspan3604">t<tspan
+   style="font-size:3.17499995px;baseline-shift:sub"
+   id="tspan3985">delta</tspan>=100-500µs</tspan><tspan
+         sodipodi:role="line"
+         x="-46.78727"
+         y="135.377"
+         style="font-size:3.17499995px;text-align:center;text-anchor:middle;stroke-width:0.18296498"
+         id="tspan3606" /></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path3302"
+       d="m -31.116904,130.6824 h 7.845333"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker3626)"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker3308)"
+       d="m -61.796578,130.6824 -10.640462,0"
+       id="path3304"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       id="text3614"
+       y="24.915733"
+       x="-57.413761"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       xml:space="preserve"
+       transform="rotate(-90)"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="fill:#009c00;fill-opacity:1;stroke-width:0.21980411"
+         y="24.915733"
+         x="-57.413761"
+         id="tspan3612"
+         sodipodi:role="line">Laser 1</tspan></text>
+    <text
+       transform="rotate(-90)"
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:0.73333333;stroke:none;stroke-width:0.21980411"
+       x="-101.70085"
+       y="24.967821"
+       id="text3618"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan3616"
+         x="-101.70085"
+         y="24.967821"
+         style="fill:#0000ff;fill-opacity:0.73333333;stroke-width:0.21980411">Laser 2</tspan></text>
+    <text
+       id="text3622"
+       y="24.959808"
+       x="-131.30171"
+       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#7e0000;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       xml:space="preserve"
+       transform="rotate(-90)"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
+         y="24.959808"
+         x="-131.30171"
+         id="tspan3620"
+         sodipodi:role="line">Camera</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.12533161"
+       x="-12.144456"
+       y="101.75207"
+       id="text2271"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan2269"
+         x="-12.144456"
+         y="101.75207"
+         style="font-size:3.52777767px;stroke-width:0.12533161">t<tspan
+   id="tspan2267"
+   style="font-size:3.52777767px;baseline-shift:sub">p</tspan></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.18296498"
+       x="-101.11974"
+       y="34.585144"
+       id="text2301"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan2299"
+         x="-101.11974"
+         y="34.585144"
+         style="font-size:3.52777767px;stroke-width:0.18296498">t<tspan
+   id="tspan2297"
+   style="font-size:3.52777767px;baseline-shift:sub">cam-delay</tspan></tspan></text>
+    <path
+       inkscape:connector-curvature="0"
+       id="path2303"
+       d="m -79.036076,33.662099 h 4.287981"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker1775)"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker1258)"
+       d="m -102.52485,33.662099 h -4.288"
+       id="path2305"
+       inkscape:connector-curvature="0"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       id="text2311"
+       y="27.215799"
+       x="-94.277161"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.18296498"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="font-size:3.52777767px;stroke-width:0.18296498"
+         y="27.215799"
+         x="-94.277161"
+         id="tspan2309"
+         sodipodi:role="line">t<tspan
+   id="tspan2307"
+   style="font-size:3.52777767px;baseline-shift:sub">warmup</tspan></tspan></text>
+    <path
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker2701)"
+       d="m -76.406285,26.292745 h 9.427447"
+       id="path2313"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <path
+       inkscape:connector-curvature="0"
+       id="path2315"
+       d="m -97.499082,26.292745 h -9.313768"
+       style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.38730094px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#marker2379)"
+       sodipodi:nodetypes="cc"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401" />
+    <text
+       id="text3965"
+       y="57.25169"
+       x="-62.925667"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.12533161"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="font-size:3.52777767px;stroke-width:0.12533161"
+         y="57.25169"
+         x="-62.925667"
+         id="tspan3963"
+         sodipodi:role="line">t<tspan
+   style="font-size:3.52777767px;baseline-shift:sub"
+   id="tspan3961">p</tspan></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.12533161"
+       x="-105.55515"
+       y="44.823658"
+       id="text3971"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan3969"
+         x="-105.55515"
+         y="44.823658"
+         style="font-size:3.52777767px;stroke-width:0.12533161">t<tspan
+   id="tspan3967"
+   style="font-size:3.52777767px;baseline-shift:sub">p</tspan></tspan></text>
+    <text
+       id="text3977"
+       y="123.13363"
+       x="-64.262016"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.12533161"
+       xml:space="preserve"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         style="font-size:3.52777767px;stroke-width:0.12533161"
+         y="123.13363"
+         x="-64.262016"
+         id="tspan3975"
+         sodipodi:role="line">t<tspan
+   style="font-size:3.52777767px;baseline-shift:sub"
+   id="tspan3973">int</tspan></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.12533161"
+       x="-12.812633"
+       y="123.13363"
+       id="text3983"
+       inkscape:export-xdpi="249.90401"
+       inkscape:export-ydpi="249.90401"><tspan
+         sodipodi:role="line"
+         id="tspan3981"
+         x="-12.812633"
+         y="123.13363"
+         style="font-size:3.52777767px;stroke-width:0.12533161">t<tspan
+   id="tspan3979"
+   style="font-size:3.52777767px;baseline-shift:sub">int</tspan></tspan></text>
+  </g>
+</svg>
