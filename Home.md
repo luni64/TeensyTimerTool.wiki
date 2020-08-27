@@ -22,4 +22,7 @@ TeensyTimerTool is a library that provides a generic, easy to use interface to t
   - [[Manually|Error-Handling#manually-check-for-errors]]
   - [[Error Handling Callback|Error-Handling#using-an-error-handling-callback]]
   - [[The Built In Error Handler|Error-Handling#using-the-built-in-error-handler]]
-- [[Configuration]]
+- [[Configuration]]   
+- [[Examples]]
+  - [[Double exposure laser Illuminator]]
+
