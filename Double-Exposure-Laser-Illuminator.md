@@ -3,11 +3,9 @@ This example shows how to generate the required pulse sequences to control two i
 The used lasers need a pre trigger pulse some 130µs before the laser can actually be shot by a trigger pulse. Obviously, the camera shutter needs to be open during the illuminating laser pulse. To avoid noise the integration time of the camera should be small.
 
 The following image shows the setup and a timing diagram.
-\
-\
 
 
-![](overview.png)
+[[https://github.com/luni64/TeensyTimerTool/wiki/ExamplesFiles/DoubleExposure/overview.png]]
 
 | |  |
 |-|-:|
