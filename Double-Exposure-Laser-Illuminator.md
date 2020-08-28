@@ -1,33 +1,24 @@
-This example shows how to generate the required pulse sequences to control two illuminating, pulsed lasers and a camera. The objective is to control the lasers and the camera in such a way that two pictures with an adjustable time difference can be taken.
-
-The used lasers need a pre trigger pulse some 130µs before the laser can actually be shot by a trigger pulse. Obviously, the camera shutter needs to be open during the illuminating laser pulse. To avoid noise the integration time of the camera should be small.
-
-The following image shows the setup and a timing diagram.
-
-
 [[https://github.com/luni64/TeensyTimerTool/wiki/ExamplesFiles/DoubleExposure/overview.png]]
 
-|Time| Value  |
-|-|-:|
-|t<sub>warmup</sub>    | 140 µs|
-|t<sub>cam-delay</sub> | 125 µs|
-|t<sub>int</sub>       | 30 µs|
-|t<sub>p</sub>         | 10 µs|
+This example shows how the TeensyTimerTool is used to control two pulsed, illuminating lasers and a camera to capture two images in quick succession.
 
-<br><br>
-
-## Modelling
-
-It is always a good idea to break down a programming task into small, manageable and of course testable units.
-
-As shown in the timing diagram above, the lasers and the camera are controlled by sending out some pulsed signals. Those pulses are characterized by their duration and their start time. So, it might be a good idea to have a class for generating all the required pulses.
-
-On the next higher level of abstraction we will need a laser controller class which handles the two laser triggers and the camera pulses. I.e., it will use pulse generator objects to schedule the start- and duration times of the pre trigger, the trigger and the camera pulses.
-
-Lastly we will define a system controller class which synchronizes the two laser controllers in such a way that they generate the needed delay time between two exposures.
+As shown in the figure above, the lasers used require a pre-trigger before the laser pulse can be triggered by the main trigger. Of course, the camera shutter must be open while the laser illuminates the scene. However, to avoid excessive image noise, it should only be opened as short as necessary.
 
 
-### Pulse Generator Class
+# Modelling
+
+It is always a good idea to break down programming tasks into small, manageable and of course testable units.
+
+As shown in the timing diagram above, the lasers and the camera are controlled by sending out some pulsed signals. Those pulses are characterized by their duration and their start time. So, it might be a good idea to have a `PulseGenerator` class to take care of the details of pulse generation.
+
+On a higher level of abstraction we will need a `LaserController` class which handles the scheduling of the pre- and main laser triggers and the camera shutter. Of course it will use `PulseGenerator` objects to outsource the actual pulse generation.
+
+Lastly, we will define a `SystemController` class which synchronizes the two `LaserControllers` in such a way that they generate the needed delay time between two exposures. The class will also provide some convenience functions like repetitive shooting and setting the exposure delay time.
+
+![Classes](./ExamplesFiles/DoubleExposure/classes.png)
+
+
+## The Pulse Generator Class
 
 ```c++
 class PulseGenerator
@@ -45,26 +36,12 @@ class PulseGenerator
     float width;
 };
 ```
-The PulseGenerator class only needs a very simple interface:  Besides the Arduino typical pair of constructor and begin function it only provides a `schedulePulse` function which sets up the internal timer to generate the pulse at the given time and duration and returns immediately after that.
+The PulseGenerator class has a very simple interface:  Besides the usual  pair of a constructor and a begin function it only provides a `schedulePulse` function which sets up the internal timer to generate the pulse at the given time and duration and returns immediately after that.
 
-The actual timing is done by a `OneShotTimer` which will be set up to invoke the class member `callback()`;
+The actual timing is done by a `TeensyTimerTool::OneShotTimer`. The `begin` function attaches the class member `callback()` to this timer. Both, the constructor and the begin function are implemented straight forward, you find the complete code [here](
+https://github.com/luni64/TeensyTimerTool/tree/master/examples/DoubleExposure).
 
-Lets have a look at the implementation:
-
-```c++
-void PulseGenerator::begin(unsigned _pin)
-{
-    pin = _pin;
-    pinMode(pin, OUTPUT);
-    digitalWriteFast(pin, LOW);
-
-    pulseTimer.begin([this] { this->callback(); });
-}
-```
-
-The `begin` function simply stores the passed in  pin number, sets the pin mode to OUTPUT and attaches the callback function to the pulse timer. In case you are puzzled by the lambda expression syntax you can have a look [here]() for an explanation.
-
-The `schedulePulse` function is more interesting. It is called with the required pulse parameters and distinguishes if the caller wants to start the pulse immediately (delay==0) or after a delay time. In case an immediate pulse is requested it sets its pin HIGH and starts the timer to set it back to LOW after 'width µs'. In case of a delayed pulse it starts the timer which will invoke the callback after 'delay µs'. The callback will then set the pin HIGH and retrigger the timer to switch it off after another 'width µs'.
+Lets have a quick look at the implementation of the pulse generation code.
 
 
 ```c++
@@ -96,15 +73,44 @@ void PulseGenerator::callback()
 }
 ```
 
-Last but not least: the constructor of the PulseGenerator class simply calls the constructor of the embedded OneShotTimer and configures it to use one of the 8 channels of the 16bit FTM0 hardware timer module.
+The `schedulePulse` function is called with the parameters delay and width. It distinguishes if the caller wants to start the pulse immediately (delay==0) or after the passed in delay time. In case an immediate pulse is requested `schedulePulse` sets the pulse pin HIGH and starts the OneShotTimer to fire after 'width µs'. The callback then sets the pin back to LOW. In case of a delayed pulse it sets up the timer to fire after 'delay µs'. In this case the callback will set the pin HIGH and retrigger the timer to switch it off after another 'width µs'.
+
+The `callback` function uses the state of the pulse pin to determine in which mode it was called. If the pin is LOW, it was called in delayed mode. Thus, it needs to set the pin to HIGH and then re-trigger the timer to reset it later. If the pin was already HIGH, it just needs to reset it.
+
+## Unit Test
+Let's do a quick unit test of the class with the following sketch.
 
 ```c++
-PulseGenerator::PulseGenerator()
-    : pulseTimer(TeensyTimerTool::FTM0) // use one of the 8 FTM0 channels
-{}
-```
+#include "PulseGenerator.h"
 
-## Laser Controller Class
+PulseGenerator g1, g2, g3;
+
+void setup()
+{
+    g1.begin(1);
+    g2.begin(2);
+    g3.begin(3);
+}
+
+void loop()
+{
+    g1.schedulePulse(0, 2'000);      // immediate 2ms pulse on pin 1
+    g2.schedulePulse(5'000, 10'000); // 10ms pulse on pin 2 starting  5ms after first pulse
+    g3.schedulePulse(1'000, 5'000);  // 1ms pulse on pin3 starting 5ms after first pulse
+
+    delay(50);
+}
+```
+Which gives the following, correct measurement:
+
+![Unit Test](./ExamplesFiles/DoubleExposure/UnitTestPulseGen.jpg)
+
+Looks good, so lets call this PASSED
+
+
+
+
+# The Laser Controller Class
 
 The ```LaserController``` class is even simpler than the ```PulseGenerator``` class we discussed above.
 
@@ -119,17 +125,11 @@ class LaserController
     PulseGenerator preTrigger, trigger, camera;
 };
 ```
-The `begin` function takes the output pins for the pre trigger, the trigger and the camera and uses them to initialize the three PulseGenerator objects.
+Again, the `begin` function is implemented in a straight forward way and doesn't need to be discussed here. The complete code can be found [here](
+https://github.com/luni64/TeensyTimerTool/tree/master/examples/DoubleExposure).
 
-```c++
-void LaserController::begin(unsigned preTriggerPin, unsigned triggerPin, unsigned camPin)
-{
-    preTrigger.begin(preTriggerPin);
-    trigger.begin(triggerPin);
-    camera.begin(camPin);
-}
-```
-The the `shoot` function triggers one shot of the laser and camera. I.e., it schedules an immediate pre-trigger pulse, a delayed trigger pulse and a delayed camera pulse. Its definition is quite simple:
+
+The the `shoot` function triggers one shot of the laser and opens the camera shutter at the right time. I.e., it schedules an immediate pre-trigger pulse, a delayed main-trigger pulse and a delayed camera pulse. Its definition is quite simple:
 
 ```c++
 void LaserController::shoot()
@@ -145,12 +145,37 @@ void LaserController::shoot()
 }
 ```
 
-First it defines the various timing constants according to the timing diagram above and uses them to schedule the pulse generation. Since the calls to the `schedulePulse` functions are not blocking the `shoot` function will return immediately after calling.
+The correction terms to the timing constants are required to compensate for the execution time of the `schedulePulse` and the underlying `OneShotTimer.trigger` functions. In principle, these effects could be minimized by pre calculating the timer reload values and choosing a smaller timer pre-scaler value for the FTM0 module (see [[Configuration]]). However, for the sake of simplicity the required correction terms were determined experimentally and are set manually as shown above.
 
-The substracted timing correction values are required to compensate for the duration of the `schedulePulse` and the underlying `OneShotTimer.trigger` functions. The effects could be minimized by pre calculating the timer reload values (see ...) and choosing a smaller timer prescaler value for the FTM0 module (see [[Configuration]]). But, for the sake of simplicity we leave it as it is.
+## Unit Test
 
-## System Controller Class
-The last class we discuss is the high level `SystemController` class.
+```c++
+#include "LaserController.h"
+
+LaserController laserController;
+
+void setup()
+{
+    laserController.begin(1, 2, 3);
+}
+
+void loop()
+{
+    laserController.shoot();
+    delay(1);
+}
+```
+
+Here the result for 140µs warmup time, 130µs camera delay, 10µs pulse width and 30µs shutter time.
+
+![Unit Test](./ExamplesFiles/DoubleExposure/UnitTestLaserCtrl.jpg)
+
+-> PASS
+
+
+
+# The System Controller Class
+The last class to discuss is the high level `SystemController`:
 
 ```c++
 class SystemController
@@ -174,19 +199,39 @@ Its main purpose is to synchronize the two laser controllers to achieve the desi
 ```c++
 void SystemController::shoot()
 {
-    unsigned start = micros();
+    elapsedMicros stopwatch = 0;
     lCtrl1.shoot();
-    while (micros() - start < exposureDelay) { yield(); }
+    while (stopwatch < exposureDelay) { yield(); }
     lCtrl2.shoot();
 }
 ```
-It first fires laser 1 by calling its `shoot` function. Since this function is not blocking, it returns immediately. We then wait for 'exposureDelay µs' and shoot the second laser afterwards.
+It fires the first laser by calling its `shoot` function. Since `shoot` is not blocking it returns quickly but still needs a few microseconds to execute. To eliminate the inaccuracies caused by this, we don't use a simple delay between the shots. Instead, we reset a stopwatch before the first shoot and issue the shoot of the second laser when the stopwatch equals the required exposure delay.
 
-The class also comprises a TCK based PeriodicTimer which is used to periodically shoot both lasers. The delay between both exposures can be set with the `setExposureDelay` function. The implementation is straight forward and doesn't need to be discussed here.
 
-You find the complete code here: https://github.com/luni64/TeensyTimerTool/tree/master/examples/DoubleExposure
+### Convenience functions
 
-Here a measurement showing the generated pulses: [[https://github.com/luni64/TeensyTimerTool/wiki/ExamplesFiles/DoubleExposure/timing_measurement1.jpg]]
+ The delay between both exposures can be set at any time with the `setExposureDelay` function.
+
+ The class also comprises a TCK based PeriodicTimer which is used to periodically call shoot. It can be enabled by the `continuousMode` function.
+
+ The implementation of both functions is straight forward. Again, you find the complete code here: https://github.com/luni64/TeensyTimerTool/tree/master/examples/DoubleExposure
+
+ # Measurement Results
+
+ere a measurement showing the generated pulses for the following settings (see the timing diagram above for details)
+
+
+|Time| Value  |
+|-|-:|
+|t<sub>warmup</sub>    | 140 µs|
+|t<sub>cam-delay</sub> | 130 µs|
+|t<sub>delta</sub>     | 500 µs|
+|t<sub>p</sub>         | 10 µs|
+|t<sub>int</sub>       | 30 µs|
+
+
+
+ [[https://github.com/luni64/TeensyTimerTool/wiki/ExamplesFiles/DoubleExposure/timing_measurement1.jpg]]
 
 
 

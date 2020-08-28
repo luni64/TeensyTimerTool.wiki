@@ -212,14 +212,14 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.4"
-     inkscape:cx="-362.88606"
-     inkscape:cy="807.82182"
+     inkscape:zoom="0.7"
+     inkscape:cx="29.52464"
+     inkscape:cy="933.47308"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="false"
      showborder="false"
-     showguides="true"
+     showguides="false"
      inkscape:guide-bbox="true"
      inkscape:snap-global="true"
      inkscape:window-width="1920"
@@ -235,7 +235,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -315,8 +315,9 @@
       <path
          inkscape:connector-curvature="0"
          id="path921"
-         d="m -155.76176,97.93891 13.66342,0.75313 0.85561,8.04889 -2.13391,16.29792 -10.70792,-11.23672 -15.95422,-0.76701 7.43865,-10.90329 9.74054,7.87931 z"
-         style="opacity:1;vector-effect:none;fill:#cccccc;fill-opacity:0.96984923;stroke:#000000;stroke-width:0.31673712px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+         d="m -155.76176,97.93891 13.66342,0.75313 0.85561,8.04889 -2.13391,16.29792 -19.05017,-4.56292 -7.61197,-7.44081 7.43865,-10.90329 9.74054,7.87931 z"
+         style="opacity:1;vector-effect:none;fill:#cccccc;fill-opacity:0.96984923;stroke:#000000;stroke-width:0.31673712px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:nodetypes="ccccccccc" />
       <g
          transform="translate(-248.02612,-23.519718)"
          id="g879"
@@ -381,13 +382,13 @@
       </g>
       <text
          id="text1147"
-         y="124.76966"
-         x="-166.95665"
+         y="115.47401"
+         x="-160.75955"
          style="font-style:normal;font-weight:normal;font-size:4.93888855px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
          xml:space="preserve"><tspan
            style="stroke-width:0.26458332"
-           y="124.76966"
-           x="-166.95665"
+           y="115.47401"
+           x="-160.75955"
            id="tspan1145"
            sodipodi:role="line">Object</tspan></text>
       <text
@@ -468,78 +469,78 @@
        inkscape:export-ydpi="249.90401" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
-       x="-138.33194"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-140.12239"
        y="45.134987"
        id="text863"
        inkscape:export-xdpi="249.90401"
        inkscape:export-ydpi="249.90401"><tspan
          sodipodi:role="line"
          id="tspan861"
-         x="-138.33194"
+         x="-140.12239"
          y="45.134987"
-         style="fill:#009c00;fill-opacity:1;stroke-width:0.21980411">Pretrigger</tspan></text>
+         style="font-size:3.52777767px;fill:#009c00;fill-opacity:1;stroke-width:0.21980411">Pre-Trigger</tspan></text>
     <text
        id="text867"
        y="58.63253"
-       x="-132.6396"
-       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-140.12239"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#009c00;fill-opacity:1;stroke:none;stroke-width:0.21980411"
        xml:space="preserve"
        inkscape:export-xdpi="249.90401"
        inkscape:export-ydpi="249.90401"><tspan
-         style="fill:#009c00;fill-opacity:1;stroke-width:0.21980411"
+         style="font-size:3.52777767px;fill:#009c00;fill-opacity:1;stroke-width:0.21980411"
          y="58.63253"
-         x="-132.6396"
+         x="-140.12239"
          id="tspan865"
-         sodipodi:role="line">Trigger</tspan></text>
+         sodipodi:role="line">Main-Trigger</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.21980411"
-       x="-138.63446"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-140.12239"
        y="88.999298"
        id="text871"
        inkscape:export-xdpi="249.90401"
        inkscape:export-ydpi="249.90401"><tspan
          sodipodi:role="line"
          id="tspan869"
-         x="-138.63446"
+         x="-140.12239"
          y="88.999298"
-         style="fill:#0000ff;fill-opacity:1;stroke-width:0.21980411">Pretrigger</tspan></text>
+         style="font-size:3.52777767px;fill:#0000ff;fill-opacity:1;stroke-width:0.21980411">Pre-Trigger</tspan></text>
     <text
        id="text875"
        y="102.85452"
-       x="-133.50908"
-       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-139.77788"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#0000ff;fill-opacity:1;stroke:none;stroke-width:0.21980411"
        xml:space="preserve"
        inkscape:export-xdpi="249.90401"
        inkscape:export-ydpi="249.90401"><tspan
-         style="fill:#0000ff;fill-opacity:1;stroke-width:0.21980411"
+         style="font-size:3.52777767px;fill:#0000ff;fill-opacity:1;stroke-width:0.21980411"
          y="102.85452"
-         x="-133.50908"
+         x="-139.77788"
          id="tspan873"
-         sodipodi:role="line">Trigger</tspan></text>
+         sodipodi:role="line">Main-Trigger</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-weight:normal;font-size:4.10301018px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#7e0000;fill-opacity:1;stroke:none;stroke-width:0.21980411"
-       x="-137.33017"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#7e0000;fill-opacity:1;stroke:none;stroke-width:0.21980411"
+       x="-139.97597"
        y="122.57655"
        id="text879"
        inkscape:export-xdpi="249.90401"
        inkscape:export-ydpi="249.90401"><tspan
          sodipodi:role="line"
          id="tspan877"
-         x="-137.33017"
+         x="-139.97597"
          y="122.57655"
-         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411">Camera</tspan><tspan
+         style="font-size:3.52777767px;fill:#7e0000;fill-opacity:1;stroke-width:0.21980411">Camera</tspan><tspan
          sodipodi:role="line"
-         x="-137.33017"
-         y="127.70531"
-         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
-         id="tspan3610">Exposure</tspan><tspan
+         x="-139.97597"
+         y="126.98627"
+         style="font-size:3.52777767px;fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
+         id="tspan3610">Shutter</tspan><tspan
          sodipodi:role="line"
-         x="-137.33017"
-         y="132.83408"
-         style="fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
+         x="-139.97597"
+         y="131.396"
+         style="font-size:3.52777767px;fill:#7e0000;fill-opacity:1;stroke-width:0.21980411"
          id="tspan3608" /></text>
     <text
        id="text912"
