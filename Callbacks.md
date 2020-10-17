@@ -87,7 +87,7 @@ void setup()
     t1.begin([] { Serial.printf("I'm called at %d ms\n", millis()); });
 
     Serial.printf("Triggered at  %d ms\n", millis());
-    t1.trigger(100'000); // 100ms
+    t1.trigger(100ms);
 }
 
 void loop(){}
@@ -125,9 +125,9 @@ void setup()
 
      stopwatch = 0;
 
-     t1.trigger(20'000);
-     t2.trigger(5'000);
-     t3.trigger(50'000);
+     t1.trigger(20ms);
+     t2.trigger(5ms);
+     t3.trigger(50ms);
 }
 
 void loop()

@@ -91,7 +91,7 @@ void setup()
 {
     pinMode(13, OUTPUT);
 
-    t1.begin([] { digitalToggleFast(13); }, 50'000); //Blink, using a lambda function (see chapter Callbacks for more info)
+    t1.begin([] { digitalToggleFast(13); }, 20Hz); //Blink, using a lambda function (see chapter Callbacks for more info)
 
     delay(2000);  // stop timer after 2s
     t1.stop();
