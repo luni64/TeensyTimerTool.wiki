@@ -21,6 +21,24 @@ void callback() // toggle the LED
     digitalWriteFast(LED_BUILTIN, !digitalReadFast(LED_BUILTIN));
 }
 ```
+Instead of passing the timer period as microseconds you can also use the **time literals** from std::chrono:
+
+```c++
+t1.begin(callback, 250ms);
+t1.begin(callback, 4us + 2ms);
+t1.begin(callback, 1h);
+t1.begin(callback, 60min);
+// etc...
+```
+**Frequency literals** work as well (but you have to use a underscore prefix):
+```c++
+t1.begin(callback, 100_Hz);
+t1.begin(callback, 0.3_MHz);
+t1.begin(callback, 20_kHz + 50_Hz);
+// etc...
+```
+
+
 ## One-Shot Timers
 You can also use one-shot timers. Instead of invoking the callback periodically it is called only once after starting the timer with the ``trigger`` function.
 
@@ -53,6 +71,12 @@ void callback() // switch off LED
 }
 ```
 
+Trigger also accepts the std::chrono **time literals**. E.g.:
+```c++
+t1.trigger(5ms); // 5ms delay
+t1.trigger(8us); // 8µs delay
+```
+
 ## Starting and stopping timers
 
 All timers can be stopped and restarted with their `start()`and `stop()`functions. Here an example how to use this functionality:
@@ -64,7 +88,7 @@ using namespace TeensyTimerTool;
 PeriodicTimer t1;
 
 void setup()
-{  
+{
     pinMode(13, OUTPUT);
 
     t1.begin([] { digitalToggleFast(13); }, 50'000); //Blink, using a lambda function (see chapter Callbacks for more info)
@@ -81,7 +105,7 @@ void loop()
 }
 ```
 ## Begin Timer in Stopped mode
-If you want to initialize a timer without actually starting it you can use the optional `bool start` parameter of its `begin` function. 
+If you want to initialize a timer without actually starting it you can use the optional `bool start` parameter of its `begin` function.
 
 ```c++
 #include "TeensyTimerTool.h"
@@ -90,7 +114,7 @@ using namespace TeensyTimerTool;
 PeriodicTimer t1;
 
 void setup()
-{   
+{
     pinMode(13, OUTPUT);
 
     t1.begin([] { digitalToggleFast(13); }, 50'000, false); // prepare timer but don't start (last parameter = false)
@@ -105,7 +129,7 @@ void loop()
 ```
 
 ## Finding out the maximum timer period
-The maximum possible timer period depends on the frequency the timer is clocked with, possibly applied prescalers and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds. 
+The maximum possible timer period depends on the frequency the timer is clocked with, possibly applied prescalers and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds.
 
 Here a small T4.x sketch which prints out this information for the timers currently available with the TeensyTimerTool. The sketch was run in standard configuration, i.e., F_CPU=600MHz, GPT & PIT @24MHz, QUAD @150MHz with prescaler: PSC_AUTO. Information about the used timers can be found in the chapter [[Supported Timers]].
 
@@ -114,7 +138,7 @@ Here a small T4.x sketch which prints out this information for the timers curren
 using namespace TeensyTimerTool;
 
 PeriodicTimer t1(TCK);
-PeriodicTimer t2(TCK64);  
+PeriodicTimer t2(TCK64);
 PeriodicTimer t3(GPT1);
 PeriodicTimer t4(TMR3);
 PeriodicTimer t5(PIT);
@@ -132,10 +156,10 @@ void setup()
     t5.begin(empty, 1'000);
 
     Serial.printf("TCK:           %8.3f seconds\n", t1.getMaxPeriod());
-    Serial.printf("TCK64:         %8.3f seconds\n", t2.getMaxPeriod());    
+    Serial.printf("TCK64:         %8.3f seconds\n", t2.getMaxPeriod());
     Serial.printf("GPT(@24MHz)    %8.3f seconds\n", t3.getMaxPeriod());
     Serial.printf("QUAD(PSC_AUTO) %8.3f seconds\n", t4.getMaxPeriod());
-    Serial.printf("PIT(@24MHz)    %8.3f seconds\n", t5.getMaxPeriod());    
+    Serial.printf("PIT(@24MHz)    %8.3f seconds\n", t5.getMaxPeriod());
 }
 
 void loop()
