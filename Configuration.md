@@ -12,13 +12,13 @@ Please note the following platform depended instructions:
 
 #### PlatformIO
 In standard configuration PlatformIO will find your user config file and will do a clean rebuild after you copied the file.
-So, for PlatformIO, project scope settings will work out of the box just copy the defaultConfig file as described above and you are done.
+So, for PlatformIO, project scope settings will work out of the box. Just copy the defaultConfig file as described above and you are done.
 
 #### VisualTeensy
-VisualTeensy will also find your user config file. Just do a `Build|Clean` followed by a normal `Build` once you copied the config file and you are done.
+[VisualTeensy](https://github.com/luni64/VisualTeensy) will also find your user config file. Just do a `Build|Clean` followed by a normal `Build` once you copied the config file and you are done.
 
 #### Arduino IDE
-The Arduino IDE / Teensyduino does not include the current sketch in the list of header search folders. Thus, the compiler will not find the user configuration file and can't read its contents.
+The Arduino IDE / Teensyduino does not include the current sketch folder in the list of header search folders. Thus, the compiler will not find the user configuration file and can't read its contents.
 
 **Workaround:** The Arduino builder allows users to override some settings done in platform.txt by copying a platform.local.txt into the architecture folder.
 
@@ -27,7 +27,7 @@ Here a link to a platform.local.txt which adds the sketch folder to the include 
 BTW: platform.local.txt will survive an update of Teensyduino and Arduino. If you want to deactivate it just rename or delete the file. 
 
 
-### Available settings
+## Available settings
 
 The following block shows the available settings.
 ```c++
