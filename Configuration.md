@@ -40,7 +40,10 @@ namespace TeensyTimerTool
 // Timer pool defintion
 // Add, and sort and remove to define the timer pool. Timers will be allocted from left to right
 
-#if defined(ARDUINO_TEENSY40)
+#if defined(ARDUINO_TEENSY_MICROMOD)
+    TimerGenerator* const timerPool[] = {GPT1, GPT2, TMR1, TMR2, TMR3, TMR4, TCK};
+
+#elif defined(ARDUINO_TEENSY40)
     TimerGenerator* const timerPool[] = {GPT1, GPT2, TMR1, TMR2, TMR3, TMR4, TCK};
 
 #elif defined(ARDUINO_TEENSY41)
@@ -97,19 +100,25 @@ namespace TeensyTimerTool
                                               // YIELD_OPTIMIZED: generate an optimized yield which only calls TeensyTimerTool::Tick()  (recommended if you don't use SerialEvents)
 
 
+
+
 //--------------------------------------------------------------------------------------------
 // Callback type
 // Uncomment if you prefer function pointer callbacks instead of std::function callbacks
 
 //   #define PLAIN_VANILLA_CALLBACKS
 
+//--------------------------------------------------------------------------------------------
+// Use c++14 time literals (e.g. 3.4s, 50ms ...) for time inputs
+// Comment the following line if you don't want this.
+
+    #define USE_TIME_LITERALS
 
 //--------------------------------------------------------------------------------------------
 // Advanced Features
 // Uncomment if you need access to advanced features
 
 //   #define ENABLE_ADVANCED_FEATURES
-}
 }
 ```
 ## TimerPool Settings
