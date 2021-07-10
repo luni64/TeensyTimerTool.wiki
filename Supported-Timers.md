@@ -1,13 +1,13 @@
 The following table shows available timers for the Teensy boards. Entries show m x c where m is the number of modules and c is the number of channels per module. Modules with entries in parentheses are not yet implemented. Modules for entries with dashes are not available for the board. Details can be found in the corresponding processor [datasheets](https://www.pjrc.com/teensy/datasheets.html)
 
-|Timer Module|                      |Width| T4.0 |T3.6  |T3.5  |T3.2  |T-LC  |
-|---         | -                    | :-: | :-:  |:-:   |:-:   |:-:   |:-:   |
-|TMR1...TMR4 |QUAD Timer            |16bit| 4x4  |-     | -    | -    | -    |
-|GPT1...GPT2 |General Purpose Timer |32bit| 2x1  |  -   | -    | -    | -    |
-|PIT1...PITn |Periodic Timer        |32bit| 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
-|FTM1...FTMn |Flex Timer            |16bit| -    |  20  |  20  | 12   |  -   |
-|TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
-|TCK64       |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
+|Timer Module|                      |Width|T-MM  | T4.0 |T3.6  |T3.5  |T3.2  |T-LC  |
+|---         | -                    | :-: | :-:  | :-:  |:-:   |:-:   |:-:   |:-:   |
+|TMR1...TMR4 |QUAD Timer            |16bit| 4x4  | 4x4  |-     | -    | -    | -    |
+|GPT1...GPT2 |General Purpose Timer |32bit| 2x1  | 2x1  |  -   | -    | -    | -    |
+|PIT1...PITn |Periodic Timer        |32bit| 1x4  | 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
+|FTM1...FTMn |Flex Timer            |16bit|  -   |  -   |  20  |  20  | 12   |  -   |
+|TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
+|TCK64       |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
 
 
 ### <a name='GPT-GeneralPurposeTimer'></a>GPT - General Purpose Timer
@@ -34,7 +34,7 @@ PeriodicTimer t3(TMR3); // first free channel of TMR3
 The PIT timer modules differ between the T3.x and the T4.x boards. 
 
 #### Teensy 4.x
-The processor of the T4.x boards has one PIT module with four 32bit channels. All four channels share the same interrupt. 
+The processor of the T4.x and Teensy MicroMod boards has one PIT module with four 32bit channels. All four channels share the same interrupt. 
 
 Usage:
 ```c++
