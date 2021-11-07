@@ -1,13 +1,14 @@
 The following table shows available timers for the Teensy boards. Entries show m x c where m is the number of modules and c is the number of channels per module. Modules with entries in parentheses are not yet implemented. Modules for entries with dashes are not available for the board. Details can be found in the corresponding processor [datasheets](https://www.pjrc.com/teensy/datasheets.html)
 
-|Timer Module|                      |Width|T-MM  | T4.0 |T3.6  |T3.5  |T3.2  |T-LC  |
-|---         | -                    | :-: | :-:  | :-:  |:-:   |:-:   |:-:   |:-:   |
-|TMR1...TMR4 |QUAD Timer            |16bit| 4x4  | 4x4  |-     | -    | -    | -    |
-|GPT1...GPT2 |General Purpose Timer |32bit| 2x1  | 2x1  |  -   | -    | -    | -    |
-|PIT1...PITn |Periodic Timer        |32bit| 1x4  | 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
-|FTM1...FTMn |Flex Timer            |16bit|  -   |  -   |  20  |  20  | 12   |  -   |
-|TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
-|TCK64       |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
+|Timer Module|                      |Width|T-MM  | T 4.1| T4.0 |T3.6  |T3.5  |T3.2  |T-LC  |
+|---         | -                    | :-: | :-:  | :-:  | :-:  |:-:   |:-:   |:-:   |:-:   |
+|TMR1...TMR4 |QUAD Timer            |16bit| 4x4  | 4x4  | 4x4  |-     | -    | -    | -    |
+|GPT1...GPT2 |General Purpose Timer |32bit| 2x1  | 2x1  | 2x1  |  -   | -    | -    | -    |
+|PIT1...PITn |Periodic Timer        |32bit| 1x4  | 1x4  | 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
+|FTM1...FTMn |Flex Timer            |16bit|  -   |  -   |  -   |  20  |  20  | 12   |  -   |
+|TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
+|TCK64       |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
+|TCK_RTC     |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 |  -   |  -   |   -  |
 
 
 ### <a name='GPT-GeneralPurposeTimer'></a>GPT - General Purpose Timer
@@ -77,11 +78,14 @@ void setup()
 ```
 
 **Advantages:**
-- Since the tick timers don't need any hardware resources, you can allocate as many timers you need. However, to allow static memory allocation TeensyTimerTool currently limits the number of tick timers to 20 (that will be settable later).
+- Since the tick timers don't need any hardware resources, you can allocate as many timers you need. However, to allow static memory allocation TeensyTimerTool currently limits the total number of tick timers (TCK, TCK64, TCK_RTC) to 20 (that will be settable later).
 - Due to the weak coupling of peripheral to the ARM core the hardware timers of the Teensy 4.0 are not very efficient. (e.g. [https://forum.pjrc.com/threads/57959-Teensy-4-IntervalTimer-Max-Speed](https://forum.pjrc.com/threads/57959-Teensy-4-IntervalTimer-Max-Speed?p=218577&viewfull=1#post218577)). Given the very fast ARM core of the T4.0 controller the tick timers can be more effective and faster than the hardware timers on this board.
 
 **Caveats:**
-The tick timers only work if TeensyTimerTool can call the *tick* function with a high frequency. This means, if you can not avoid long blocking tasks the tick timers might not work for you. (Please note: ```delay()``` or other functions calling ```yield()``` in the background are perfectly fine to use.)
+The tick timers only work if the TeensyTimerTool can call the *tick* function with a high frequency. This means, if you can not avoid long blocking tasks the tick timers might not work for you. (Please note: ```delay()``` or other functions calling ```yield()``` in the background are perfectly fine to use.)
 
 ### <a name='TCK64-TickTimer'></a>TCK64 - 64bit Tick Timer
 The TCK64 timer is a 64bit software timer. It works exactly like the normal TCK timers but extends the internally used counter variable to 64bit. Thus, periods of more than one hour (depending on the clock frequency) are possible. 
+
+### <a name='TCK_RTC-TickTimer'></a>TCK_RTC - 64bit Real Time Clock Tick Timer
+The TCK64_RTC timer is a 64bit software timer which uses the RTC module of the T4x boards as time base. Thus, the attached callback function will be invoked in sync with the RTC which might be useful in real time applications. Usage is identical to the other TCK timers. 
