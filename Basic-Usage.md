@@ -1,7 +1,8 @@
 - [Periodic timers](#periodic-timers)
 - [One-Shot timers](#one-shot-timers)
-- [Starting and stopping timers](starting-and-stopping-timers)
-- [Finding out the maximum timer period](finding-out-the-maximum-timer-period)
+- [Starting and stopping timers](#starting-and-stopping-timers)
+- [Changing the period](#changing-the-period)
+- [Finding out the maximum timer period](#finding-out-the-maximum-timer-period)
 
 ## Periodic Timers
 The following sketch shows the basic use of the TeensyTimerTool. It picks the next free timer from a pool of available timers and sets it up to call the callback function every 250ms.
@@ -132,6 +133,13 @@ void loop()
 {
 }
 ```
+
+## Changing the period
+```c++
+setPeriod(35ms);
+setNextPeriod(1234); //µs
+```
+Explanation to be done....
 
 ## Finding out the maximum timer period
 The maximum possible timer period depends on the frequency the timer is clocked with, possibly applied prescalers and the width of the counter register. All timers provided by the TeensyTimerTool provide a `float getMaxPeriod()`function which returns this value in seconds.
