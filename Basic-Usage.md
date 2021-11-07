@@ -1,3 +1,8 @@
+- [Periodic timers](#periodic-timers)
+- [One-Shot timers](#one-shot-timers)
+- [Starting and stopping timers](starting-and-stopping-timers)
+- [Finding out the maximum timer period](finding-out-the-maximum-timer-period)
+
 ## Periodic Timers
 The following sketch shows the basic use of the TeensyTimerTool. It picks the next free timer from a pool of available timers and sets it up to call the callback function every 250ms.
 
