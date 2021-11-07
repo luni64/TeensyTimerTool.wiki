@@ -142,8 +142,9 @@ PeriodicTimer t2(TCK64);
 PeriodicTimer t3(GPT1);
 PeriodicTimer t4(TMR3);
 PeriodicTimer t5(PIT);
+PeriodicTimer t6(TCK_RTC);
 
-void empty(){}
+void empty() {}
 
 void setup()
 {
@@ -154,23 +155,26 @@ void setup()
     t3.begin(empty, 1'000);
     t4.begin(empty, 1'000);
     t5.begin(empty, 1'000);
+    t6.begin(empty, 1'000);
 
-    Serial.printf("TCK:           %8.3f seconds\n", t1.getMaxPeriod());
-    Serial.printf("TCK64:         %8.3f seconds\n", t2.getMaxPeriod());
-    Serial.printf("GPT(@24MHz)    %8.3f seconds\n", t3.getMaxPeriod());
-    Serial.printf("QUAD(PSC_AUTO) %8.3f seconds\n", t4.getMaxPeriod());
-    Serial.printf("PIT(@24MHz)    %8.3f seconds\n", t5.getMaxPeriod());
+    Serial.printf("TCK:           %8.2f seconds\n",     t1.getMaxPeriod());
+    Serial.printf("TCK64:         %8.2f years\n",       t2.getMaxPeriod() / 60 / 60 / 24 / 365);
+    Serial.printf("TCK_RTC:       %8.2f years\n",       t6.getMaxPeriod() / 60 / 60 / 24 / 365);
+    Serial.printf("GPT(@24MHz)    %8.2f seconds\n",     t3.getMaxPeriod());
+    Serial.printf("TMR(PSC_AUTO)  %8.2f milliseconds\n",t4.getMaxPeriod()*1000);
+    Serial.printf("PIT(@24MHz)    %8.2f seconds\n",     t5.getMaxPeriod());
 }
 
-void loop()
-{
+void loop(){
 }
 ```
 And here the output
 ```
-TCK:              6.711 seconds
-TCK64:         4294.967 seconds
-GPT(@24MHz)     178.957 seconds
-QUAD(PSC_AUTO)    0.056 seconds
-PIT(@24MHz)     178.957 seconds
+TCK:               5.00 seconds
+TCK64:           634.20 years
+TCK_RTC:         634.20 years
+GPT(@24MHz)      178.96 seconds
+TMR(PSC_AUTO)     55.92 milliseconds
+PIT(@24MHz)      178.96 seconds
+
 ```
