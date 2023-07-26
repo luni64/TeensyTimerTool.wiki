@@ -6,10 +6,11 @@ The following table shows available timers for the Teensy boards. Entries show m
 |GPT1...GPT2 |General Purpose Timer |32bit| 2x1  | 2x1  | 2x1  |  -   | -    | -    | -    |
 |PIT1...PITn |Periodic Timer        |32bit| 1x4  | 1x4  | 1x4  |(4x1) |(4x1) |(4x1) |(2x1) |
 |FTM1...FTMn |Flex Timer            |16bit|  -   |  -   |  -   |  20  |  20  | 12   |  -   |
+|RTC         |Real Time Clock       |n.a. | 1x1  | 1x1  | 1x1  | -    |  -   |  -   |   -  |
 |TCK         |Tick-Timer            |32bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
 |TCK64       |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 | 1x20 |
 |TCK_RTC     |64 bit Tick-Timer     |64bit| 1x20 | 1x20 | 1x20 | 1x20 |  -   |  -   |   -  |
-|RTC         |Real Time Clock       |n.a. | 1x1  | 1x1  | 1x1  | -    |  -   |  -   |   -  |
+
 
 
 ### <a name='GPT-GeneralPurposeTimer'></a>GPT - General Purpose Timer
@@ -59,7 +60,7 @@ PeriodicTimer t1(FTM0), t2(FTM0); // First and second channel of the FTM0 module
 OneShotTimer  t3(FTM1);           // First channel of the FTM1 module. 
 ...
 ```
-### <a name='RTC'></a>Real Time Clock
+### <a name='RTC'></a>RTC - Real Time Clock
 The RTC module uses the built in real time clock to generate periodic interrupts.The interrupt periods are limited to 1s, 0.5s, 250ms, 125ms, ..., 30.51µs. The interrupts are synchronized with the clock. E.g. the 1s interrupt is invoked exactly at the second transitions of the clock. 
 
 ### <a name='TCK-TickTimer'></a>TCK - Tick Timer
