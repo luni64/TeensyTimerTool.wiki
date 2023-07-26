@@ -63,6 +63,18 @@ OneShotTimer  t3(FTM1);           // First channel of the FTM1 module.
 ### <a name='RTC'></a>RTC - Real Time Clock
 The RTC module uses the built in real time clock to generate periodic interrupts.The interrupt periods are limited to 1s, 0.5s, 250ms, 125ms, ..., 30.51µs. The interrupts are synchronized with the clock. E.g. the 1s interrupt is invoked exactly at the second transitions of the clock. 
 
+```c++
+...
+PeriodicTimer t1(RTC);
+
+void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+    t1.begin([] { digitalToggleFast(LED_BUILTIN); }, 125ms);  // toggles LED every 125ms in sync with the RTC
+}
+...
+```
+
 ### <a name='TCK-TickTimer'></a>TCK - Tick Timer
 The tick timer is a 32bit software timer. Instead of using one of the built in hardware timer modules it relies on calling a `tick()` function as often as possible.  The `tick()` function checks the cycle counter to determine if the callback function needs to be called. In the default configuration, calling `tick()` is automatically handled by TeensyTimerTool in the `yield()` function. Thus, you can use the tick timer in exactly the same way as the hardware timers. You can configure the way how the `tick()` function is called in the config file. See [[here|Configuration#tck-yield-settings]] for the corresponding description. 
 
