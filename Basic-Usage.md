@@ -36,14 +36,6 @@ t1.begin(callback, 1h);
 t1.begin(callback, 60min);
 // etc...
 ```
-**Frequency literals** work as well (but you have to use a underscore prefix):
-```c++
-t1.begin(callback, 100_Hz);
-t1.begin(callback, 0.3_MHz);
-t1.begin(callback, 20_kHz + 50_Hz);
-// etc...
-```
-
 
 ## One-Shot Timers
 You can also use one-shot timers. Instead of invoking the callback periodically it is called only once after starting the timer with the ``trigger`` function.
