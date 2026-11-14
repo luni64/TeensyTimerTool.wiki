@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Examples](https://luni64.github.io/TeensyTimerTool/examples/)**.
+
 [[https://github.com/luni64/TeensyTimerTool/wiki/ExamplesFiles/DoubleExposure/overview.png]]
 
 This example shows how the TeensyTimerTool is used to control two pulsed, illuminating lasers and a camera to capture two images in quick succession.

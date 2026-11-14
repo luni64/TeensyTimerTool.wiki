@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Configuration](https://luni64.github.io/TeensyTimerTool/configuration/)**.
+
 TeensyTimerTool can be configured in the following two ways.
 
 ## Change settings globally

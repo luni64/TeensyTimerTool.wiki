@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Usage](https://luni64.github.io/TeensyTimerTool/usage/)**.
+
 - [Periodic timers](#periodic-timers)
 - [One-Shot timers](#one-shot-timers)
 - [Starting and stopping timers](#starting-and-stopping-timers)

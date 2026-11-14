@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Error handling](https://luni64.github.io/TeensyTimerTool/error-handling/)**.
+
 Things can and will go wrong in programming. E.g. assume that you try to acquire three channels of  an FTM1 module which only provides two channels
 
 ```c++

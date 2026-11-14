@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Callbacks](https://luni64.github.io/TeensyTimerTool/callbacks/)**.
+
 By default, TeensyTimerTool uses callbacks of type std::function. This allows the user to attach pretty much all callable objects to a timer. Callable objects include e.g.
 - Traditional callbacks, i.e. pointers to void functions
 - Functors as callback objects

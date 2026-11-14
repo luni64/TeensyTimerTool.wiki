@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Avoiding PWM timer clashes](https://luni64.github.io/TeensyTimerTool/advanced/pwm-timer-clashes/)**.
+
 The core library uses various hardware timers to provide PWM functionality. If you allocate one of these timers with the TeensyTimerTool the corresponding pins necessarily are not able to do PWM anymore. **So, if you need PWM on a pin, make sure not to allocate the corresponding timer.** You can find a table showing which PWM pin uses which timer [here](https://www.pjrc.com/teensy/td_pulse.html) (scroll down to the PWM frequency chapter). Unfortunately this table only has information for the T3.x boards. 
 
 However, using the sketch below you can easily print out that information for all ARM based Teensies yourself. In addition to the used PWM timer the sketch prints information about GPIO register for the pins. The output is conveniently sorted in 3 ways. You can download the complete sources [here](https://github.com/luni64/TeensyTimerTool/tree/master/examples/99_Misc/PinInformation). 

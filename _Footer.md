@@ -1,1 +1,1 @@
-*TeensyTimerTool - Generic Interface to Teensy Timers*
+*TeensyTimerTool - this wiki is no longer maintained. Current documentation: [luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)*

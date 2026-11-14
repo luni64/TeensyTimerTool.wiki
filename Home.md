@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This wiki is outdated and no longer maintained.** It describes TeensyTimerTool up to version 1.4 and partly doesn't match the current library.
+> The current documentation is at **[luni64.github.io/TeensyTimerTool](https://luni64.github.io/TeensyTimerTool/)**; this topic: **[Getting started](https://luni64.github.io/TeensyTimerTool/)**.
+
 TeensyTimerTool is a library that provides a generic, easy to use interface to the hardware timers of the PJRC Teensy boards.  In addition, it provides up to 20 highly efficient software timers that use the same interface. All timers can be used in periodic and one-shot mode. Currently the library supports the ARM T3.X and T4.0 boards.
 - [[Basic Usage]]   
   - [[Periodic Timers|Basic-Usage#periodic-timers]]
